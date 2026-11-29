@@ -119,6 +119,37 @@ def generate_unique_referral_code(member: Member) -> str:
     return code
 
 
+def build_dpw_leader_info(include_nik: bool = True) -> dict:
+    """Mengembalikan informasi Ketua DPW Sulawesi Utara sebagai puncak hierarki wilayah."""
+    ketua_dpw = find_ketua_dpw()
+    if ketua_dpw is not None:
+        code = ketua_dpw.kode_referral
+        if not code or len(code.strip()) < 4:
+            try:
+                code = generate_unique_referral_code(ketua_dpw)
+            except Exception:
+                code = "NSD-DPW-SULUT"
+        info = {
+            "nama": ketua_dpw.nama_lengkap,
+            "jabatan": ketua_dpw.jabatan or "Ketua DPW Sulawesi Utara",
+            "tingkat": "DPW",
+            "kodeReferral": code,
+        }
+        if include_nik:
+            info["nik"] = ketua_dpw.nik
+        return info
+
+    info = {
+        "nama": "Ketua DPW Partai NasDem Sulawesi Utara",
+        "jabatan": "Ketua DPW Sulawesi Utara",
+        "tingkat": "DPW",
+        "kodeReferral": "NSD-DPW-SULUT",
+    }
+    if include_nik:
+        info["nik"] = "-"
+    return info
+
+
 def find_direct_leader(member: Member) -> dict:
     """
     Menemukan Ketua Langsung secara hierarkis berdasarkan struktur organisasi:
@@ -129,7 +160,7 @@ def find_direct_leader(member: Member) -> dict:
     - DPD Non-Ketua -> Ketua DPD (Fallback: Ketua DPW)
     - DPD Ketua -> Ketua DPW
     - DPW Non-Ketua -> Ketua DPW
-    - DPW Ketua -> Ketua Umum DPP Partai NasDem
+    - DPW Ketua -> Ketua DPW Sulawesi Utara (puncak hierarki wilayah Sulut, tanpa tingkat DPP/Ketum)
     """
     if not member:
         return {
@@ -165,12 +196,18 @@ def find_direct_leader(member: Member) -> dict:
 
     elif tingkat == "DPW":
         if is_ketua:
+            leader_code = member.kode_referral
+            if not leader_code or len(leader_code.strip()) < 4:
+                try:
+                    leader_code = generate_unique_referral_code(member)
+                except Exception:
+                    leader_code = "NSD-DPW-SULUT"
             return {
-                "nik": "0000000000000000",
-                "nama": "Ketua Umum DPP Partai NasDem",
-                "jabatan": "Ketua Umum DPP",
-                "tingkat": "DPP",
-                "kodeReferral": "NSD-DPP-SURYA",
+                "nik": member.nik,
+                "nama": member.nama_lengkap,
+                "jabatan": member.jabatan or "Ketua DPW Sulawesi Utara",
+                "tingkat": "DPW",
+                "kodeReferral": leader_code,
             }
         else:
             leader = find_ketua_dpw()

@@ -8,36 +8,18 @@ from app.rate_limit import rate_limit
 from app.models import AuditLog, Member
 from app.extensions import db
 from app.services.image_storage import intercept_and_store_member_photos
-from app.utils import (
-    in_scope,
-    member_in_scope,
-    member_to_dict,
-    payload_to_member_values,
-)
+from app.utils import in_scope, member_in_scope, member_to_dict
 from app.dpp_integration.client import get_dpp_client
+from app.dpp_integration.helpers import (
+    _apply_dpp_referral_and_leader,
+    _can_use_dpp_ekta,
+    _scoped_fallback_territory,
+    apply_missing_recruiter_attribution,
+    save_new_local_member_from_dpp,
+)
 
 bp = Blueprint("dpp", __name__)
 logger = logging.getLogger("nasdem.dpp")
-
-
-def _can_use_dpp_ekta(claims: dict) -> bool:
-    role = claims.get("role")
-    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA"):
-        return False
-    return bool(claims.get("canAddMembers", True))
-
-
-def _scoped_fallback_territory(claims: dict) -> tuple[str, str, str]:
-    dpd = (claims.get("dpdAccess") or "").strip()
-    if not dpd or dpd == "ALL":
-        dpd = "Kota Manado"
-    dpc = (claims.get("dpcAccess") or "").strip()
-    if not dpc or dpc in ("ALL", "Umum (DPD)", "-"):
-        dpc = "Umum"
-    dprt = (claims.get("dprtAccess") or "").strip()
-    if not dprt or dprt in ("ALL", "Pusat/Umum", "-"):
-        dprt = "Umum"
-    return dpd, dpc, dprt
 
 
 @bp.get("/dpp/status")
@@ -97,7 +79,6 @@ def check_dpp_ktp():
     nomor_ekta_dpp = dpp_info.get("nomor_ekta")
     nama_dpp = dpp_info.get("nama")
 
-    # Filter identitas admin
     if client._is_admin_identity(nama_dpp):
         nama_dpp = None
 
@@ -138,15 +119,13 @@ def sync_existing_kta():
         return jsonify(error="Hanya pengurus resmi atau admin wilayah yang berwenang menyinkronkan e-KTA DPP."), 403
 
     data = request.get_json(silent=True) or {}
-    raw_nik = str(data.get("nik") or "").strip()
-    clean_nik = re.sub(r"\D", "", raw_nik)
+    clean_nik = re.sub(r"\D", "", str(data.get("nik") or "").strip())
     provided_ekta = re.sub(r"\D", "", str(data.get("nomorEkta") or "").strip())
     input_nama = str(data.get("namaLengkap") or "").strip()
 
     if len(clean_nik) < 9:
         return jsonify(error="NIK wajib diisi dengan valid (9-16 digit)"), 400
 
-    # Validasi cakupan wilayah sebelum menyentuh portal DPP atau database
     member = db.session.get(Member, clean_nik)
     if member and not member_in_scope(claims, member):
         return jsonify(error="Data kader ini berada di luar wilayah akses akun Anda."), 403
@@ -160,12 +139,9 @@ def sync_existing_kta():
 
     client = get_dpp_client()
     target_ekta = provided_ekta
-
-    # Jangan pernah terima nama milik admin Gabriela
     if client._is_admin_identity(input_nama):
         input_nama = ""
 
-    # Jika nomor e-KTA belum disediakan, cari otomatis ke server DPP
     if not target_ekta:
         dpp_info = client.find_existing_dpp_member(clean_nik)
         target_ekta = dpp_info.get("nomor_ekta")
@@ -181,12 +157,8 @@ def sync_existing_kta():
     if member:
         member.nomor_ekta = target_ekta
         member.status_ktp_verified = True
-        # Perbaiki jika nama kader sebelumnya sempat tertimpa nama Gabriela
-        if input_nama and client._is_admin_identity(member.nama_lengkap):
+        if input_nama and (client._is_admin_identity(member.nama_lengkap) or not member.nama_lengkap):
             member.nama_lengkap = input_nama
-        elif input_nama and not member.nama_lengkap:
-            member.nama_lengkap = input_nama
-
         member.catatan_mutasi = (
             (member.catatan_mutasi or "") + f" | Sinkron e-KTA Resmi DPP ({target_ekta})"
         ).strip(" |")
@@ -209,48 +181,37 @@ def sync_existing_kta():
             member=member_to_dict(member),
             message=f"Nomor e-KTA Resmi DPP ({target_ekta}) berhasil disinkronkan ke profil Anda!",
         ), 200
-    else:
-        # Jika belum ada di tabel member, buat data baru di PostgreSQL
-        nama = input_nama or f"Kader NasDem ({clean_nik})"
-        raw_vals = payload_to_member_values(
-            {
-                "nik": clean_nik,
-                "namaLengkap": nama,
-                "nomorEKTA": target_ekta,
-                "status": "Aktif",
-                "dpd": target_dpd,
-                "dpc": target_dpc,
-                "dprt": target_dprt,
-                "isPengurus": False,
-                "tingkatKepengurusan": "Bukan Pengurus",
-                "jabatan": "Anggota Biasa",
-                "statusKtpVerified": True,
-                "catatanMutasi": f"Tarik & Sinkron e-KTA Resmi DPP Pusat ({target_ekta})",
-            }
-        )
-        raw_vals["diubah_oleh"] = claims.get("adminName") or "Admin"
-        raw_vals["nomor_ekta"] = target_ekta
-        new_m = Member(**raw_vals)
-        db.session.add(new_m)
-        db.session.add(
-            AuditLog(
-                member_nik=clean_nik,
-                member_name=new_m.nama_lengkap,
-                action="CREATE",
-                new_status="Aktif",
-                reason=f"Tarik & Sinkron e-KTA Resmi DPP Pusat ({target_ekta})",
-                actor=claims.get("adminName") or "Admin",
-                dpd=new_m.dpd,
-            )
-        )
-        db.session.commit()
-        invalidate_all_data_cache()
-        return jsonify(
-            success=True,
-            nomor_ekta=target_ekta,
-            member=member_to_dict(new_m),
-            message=f"Data kader dan Nomor e-KTA Resmi DPP ({target_ekta}) berhasil disimpan ke database!",
-        ), 200
+
+    nama = input_nama or f"Kader NasDem ({clean_nik})"
+    reason = f"Tarik & Sinkron e-KTA Resmi DPP Pusat ({target_ekta})"
+    new_m = save_new_local_member_from_dpp(
+        clean_nik,
+        {
+            "nik": clean_nik,
+            "namaLengkap": nama,
+            "nomorEKTA": target_ekta,
+            "status": "Aktif",
+            "dpd": target_dpd,
+            "dpc": target_dpc,
+            "dprt": target_dprt,
+            "isPengurus": False,
+            "tingkatKepengurusan": "Bukan Pengurus",
+            "jabatan": "Anggota Biasa",
+            "statusKtpVerified": True,
+            "catatanMutasi": reason,
+        },
+        data,
+        claims,
+        reason,
+        store_photos=False,
+        override_ekta=target_ekta,
+    )
+    return jsonify(
+        success=True,
+        nomor_ekta=target_ekta,
+        member=member_to_dict(new_m),
+        message=f"Data kader dan Nomor e-KTA Resmi DPP ({target_ekta}) berhasil disimpan ke database!",
+    ), 200
 
 
 @bp.get("/dpp/kta-card/<nokta>")
@@ -300,19 +261,15 @@ def create_kta_endpoint():
         return jsonify(error="Hanya pengurus resmi atau admin wilayah yang berwenang menerbitkan e-KTA DPP."), 403
 
     data = request.get_json(silent=True) or {}
-    raw_nik = str(data.get("nik") or "").strip()
-    clean_nik = re.sub(r"\D", "", raw_nik)
+    clean_nik = re.sub(r"\D", "", str(data.get("nik") or "").strip())
     if len(clean_nik) < 9 or len(clean_nik) > 16:
         return jsonify(error="NIK wajib 9-16 digit angka yang valid"), 400
 
-    # 1. Cek apakah kader sudah ada di database lokal & pastikan dalam wilayah akses akun
     member = db.session.get(Member, clean_nik)
     if member and not member_in_scope(claims, member):
         return jsonify(error="Data kader ini berada di luar wilayah akses akun Anda."), 403
 
     fallback_dpd, fallback_dpc, fallback_dprt = _scoped_fallback_territory(claims)
-
-    # Gabungkan data input form dengan data member lokal (data form menjadi prioritas jika diisi)
     merged_dict = {
         "nik": clean_nik,
         "namaLengkap": data.get("namaLengkap") or (member.nama_lengkap if member else ""),
@@ -346,17 +303,18 @@ def create_kta_endpoint():
         return jsonify(error="Wilayah pendaftaran e-KTA berada di luar cakupan akses akun Anda."), 403
 
     client = get_dpp_client()
-
-    # Cegah duplikasi penerbitan jika NIK ternyata SUDAH MEMILIKI e-KTA di DPP Pusat
     dpp_existing = client.find_existing_dpp_member(clean_nik)
+    save_to_local = bool(data.get("saveToLocalMembers", True))
     if dpp_existing.get("exists") and dpp_existing.get("nomor_ekta"):
         found_ekta = dpp_existing["nomor_ekta"]
         logger.info(
             f"[DPP-AUTO-SYNC] NIK {clean_nik} sudah terdaftar dengan e-KTA {found_ekta} di DPP. Menghindari duplikasi createKTA!"
         )
+        reason = f"Auto-Sync Pendaftaran Anggota & e-KTA DPP Pusat ({found_ekta})"
         if member:
             member.nomor_ekta = found_ekta
             member.status_ktp_verified = True
+            apply_missing_recruiter_attribution(member, data, claims)
             db.session.add(
                 AuditLog(
                     member_nik=clean_nik,
@@ -377,20 +335,41 @@ def create_kta_endpoint():
                 "member": member_to_dict(member),
                 "message": f"NIK {clean_nik} sudah memiliki e-KTA Resmi di DPP Pusat ({found_ekta}). Berhasil disinkronkan langsung ke data diri Anda tanpa perlu bikin baru!",
             }), 200
+        elif save_to_local and merged_dict.get("namaLengkap"):
+            new_m = save_new_local_member_from_dpp(
+                clean_nik,
+                {
+                    **merged_dict,
+                    "nomorEKTA": found_ekta,
+                    "status": "Aktif",
+                    "jabatan": "Anggota Biasa",
+                    "tingkatKepengurusan": "Bukan Pengurus",
+                    "isPengurus": False,
+                    "statusKtpVerified": True,
+                    "catatanMutasi": reason,
+                },
+                data,
+                claims,
+                reason,
+                override_ekta=found_ekta,
+            )
+            return jsonify({
+                "success": True,
+                "alreadyRegistered": True,
+                "nomor_ekta": found_ekta,
+                "member": member_to_dict(new_m),
+                "message": f"NIK {clean_nik} sudah memiliki e-KTA Resmi di DPP Pusat ({found_ekta}) dan berhasil disimpan sebagai anggota baru!",
+            }), 200
 
     result = client.create_kta_for_member(
         member_dict=merged_dict,
         foto_ktp_source=merged_dict.get("fotoKtpUrl"),
         foto_profil_source=merged_dict.get("fotoProfilUrl"),
     )
-
     if not result.get("success"):
         return jsonify(result), 400
 
     nomor_ekta = result.get("nomor_ekta")
-    save_to_local = bool(data.get("saveToLocalMembers", True))
-
-    # 2. Sinkronisasi hasil ke database lokal DPW Sulut
     if member:
         if nomor_ekta:
             member.nomor_ekta = nomor_ekta
@@ -405,7 +384,8 @@ def create_kta_endpoint():
         if result.get("email") and not member.email:
             member.email = result["email"]
 
-        # Simpan foto jika baru diunggah pada form e-KTA
+        apply_missing_recruiter_attribution(member, data, claims)
+
         if data.get("fotoKtpUrl") or data.get("fotoProfilUrl"):
             photo_vals = intercept_and_store_member_photos(
                 {
@@ -436,7 +416,8 @@ def create_kta_endpoint():
         result["member"] = member_to_dict(member)
 
     elif save_to_local and merged_dict.get("namaLengkap"):
-        raw_values = payload_to_member_values(
+        new_m = save_new_local_member_from_dpp(
+            clean_nik,
             {
                 **merged_dict,
                 "nomorEKTA": nomor_ekta or clean_nik,
@@ -444,28 +425,13 @@ def create_kta_endpoint():
                 "jabatan": "Anggota Biasa",
                 "tingkatKepengurusan": "Bukan Pengurus",
                 "isPengurus": False,
-                "catatanMutasi": f"Terdaftar melalui Pendaftaran e-KTA DPP Pusat ({nomor_ekta or clean_nik})",
-            }
+                "catatanMutasi": f"Terdaftar melalui Pendaftaran Anggota & e-KTA DPP Pusat ({nomor_ekta or clean_nik})",
+            },
+            data,
+            claims,
+            f"Pendaftaran e-KTA Resmi DPP Pusat ({nomor_ekta or clean_nik})",
+            override_ekta=nomor_ekta or None,
         )
-        raw_values = intercept_and_store_member_photos(raw_values, clean_nik)
-        raw_values["diubah_oleh"] = claims.get("adminName") or "Admin"
-        if nomor_ekta:
-            raw_values["nomor_ekta"] = nomor_ekta
-        new_m = Member(**raw_values)
-        db.session.add(new_m)
-        db.session.add(
-            AuditLog(
-                member_nik=clean_nik,
-                member_name=new_m.nama_lengkap,
-                action="CREATE",
-                new_status="Aktif",
-                reason=f"Pendaftaran e-KTA Resmi DPP Pusat ({nomor_ekta or clean_nik})",
-                actor=claims.get("adminName") or "Admin",
-                dpd=new_m.dpd,
-            )
-        )
-        db.session.commit()
-        invalidate_all_data_cache()
         result["member"] = member_to_dict(new_m)
 
     return jsonify(result), 200

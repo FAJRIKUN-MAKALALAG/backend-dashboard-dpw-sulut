@@ -8,6 +8,7 @@ from app.extensions import db
 from app.rate_limit import rate_limit
 from app.models import Member, AppUser
 from app.services.referral_service import (
+    build_dpw_leader_info,
     find_direct_leader,
     find_ketua_dpc,
     find_ketua_dpd,
@@ -167,12 +168,7 @@ def get_my_referral_code():
             "dpd": claims.get("dpdAccess", "Sulawesi Utara"),
             "dpc": "-",
             "dprt": "-",
-            "ketuaLangsung": None if is_super else {
-                "nik": "0000000000000000",
-                "nama": "Ketua Umum DPP Partai NasDem",
-                "jabatan": "Ketua Umum DPP",
-                "tingkat": "DPP",
-            },
+            "ketuaLangsung": None if is_super else (delegated_ketua or build_dpw_leader_info(include_nik=True)),
             "isDelegatedAdmin": role in DELEGATED_ADMIN_ROLES,
             "delegatedKetua": delegated_ketua,
             "totalRecruits": recruits_count,
@@ -284,12 +280,7 @@ def validate_referral_code(code: str):
                 "dprt": "-" if is_authenticated else "",
                 "kodeReferral": clean_code,
             },
-            "directLeader": {
-                "nik": "0000000000000000" if is_authenticated else "",
-                "nama": "Ketua Umum DPP Partai NasDem",
-                "jabatan": "Ketua Umum DPP",
-                "tingkat": "DPP",
-            },
+            "directLeader": build_dpw_leader_info(include_nik=is_authenticated),
         })
 
     m = Member.query.filter(func.upper(Member.kode_referral) == clean_code).first()
