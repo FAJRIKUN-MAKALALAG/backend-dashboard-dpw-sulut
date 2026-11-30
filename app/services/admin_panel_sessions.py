@@ -59,8 +59,12 @@ def _normalize_utc(dt: datetime | None, fallback: datetime) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def build_online_users_payload(rows, now_utc: datetime) -> tuple[list[dict], list[dict]]:
-    """Susun daftar flat `onlineUsers` dan terkelompok `onlineByTerritory`."""
+def build_online_users_payload(
+    rows,
+    now_utc: datetime,
+    online_window_seconds: int = 180,
+) -> tuple[list[dict], list[dict]]:
+    """Susun daftar flat pengguna dan terkelompok per wilayah."""
     now_norm = _normalize_utc(now_utc, datetime.now(timezone.utc))
     online_users: list[dict] = []
     grouped_map: dict[tuple[str, bool], list[dict]] = defaultdict(list)
@@ -89,6 +93,7 @@ def build_online_users_payload(rows, now_utc: datetime) -> tuple[list[dict], lis
             "subTerritory": _format_sub_territory(dpc_access, dprt_access),
             "lastSeenAt": last_seen_norm.isoformat(),
             "secondsAgo": seconds_ago,
+            "isOnline": seconds_ago <= online_window_seconds,
         }
         online_users.append(item)
         grouped_map[(territory_label, is_province)].append(item)
@@ -177,18 +182,19 @@ def compute_sessions(now_utc: datetime, today_local_start: datetime) -> tuple[di
         accounts_by_category[cat] += t
         online_by_category[cat] += o
 
+    user_detail_cols = (
+        AppUser.id,
+        AppUser.full_name,
+        AppUser.username,
+        AppUser.role,
+        AppUser.jabatan,
+        AppUser.dpd_access,
+        AppUser.dpc_access,
+        AppUser.dprt_access,
+        AppUser.last_seen_at,
+    )
     online_rows = (
-        db.session.query(
-            AppUser.id,
-            AppUser.full_name,
-            AppUser.username,
-            AppUser.role,
-            AppUser.jabatan,
-            AppUser.dpd_access,
-            AppUser.dpc_access,
-            AppUser.dprt_access,
-            AppUser.last_seen_at,
-        )
+        db.session.query(*user_detail_cols)
         .filter(
             AppUser.is_active.is_(True),
             AppUser.last_seen_at.isnot(None),
@@ -197,7 +203,22 @@ def compute_sessions(now_utc: datetime, today_local_start: datetime) -> tuple[di
         .order_by(AppUser.last_seen_at.desc(), AppUser.full_name.asc())
         .all()
     )
-    online_users, online_by_territory = build_online_users_payload(online_rows, now_utc)
+    active_today_rows = (
+        db.session.query(*user_detail_cols)
+        .filter(
+            AppUser.last_seen_at.isnot(None),
+            AppUser.last_seen_at >= today_local_start,
+        )
+        .order_by(AppUser.last_seen_at.desc(), AppUser.full_name.asc())
+        .all()
+    )
+    window_seconds = online_window_minutes * 60
+    online_users, online_by_territory = build_online_users_payload(
+        online_rows, now_utc, online_window_seconds=window_seconds
+    )
+    active_today_users, active_today_by_territory = build_online_users_payload(
+        active_today_rows, now_utc, online_window_seconds=window_seconds
+    )
 
     return {
         "onlineWindowMinutes": online_window_minutes,
@@ -210,4 +231,6 @@ def compute_sessions(now_utc: datetime, today_local_start: datetime) -> tuple[di
         "accountsByCategory": accounts_by_category,
         "onlineUsers": online_users,
         "onlineByTerritory": online_by_territory,
+        "activeTodayUsers": active_today_users,
+        "activeTodayByTerritory": active_today_by_territory,
     }, total_accounts
