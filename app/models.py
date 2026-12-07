@@ -261,5 +261,19 @@ from app.models_finance import (  # noqa: E402, F401
     FinanceTariffRule,
     FinanceTransaction,
 )
+from app.models_ksn import (  # noqa: E402, F401
+    ElectionCandidate,
+    ElectionDapil,
+    ElectionDapilArea,
+    ElectionEvent,
+    ElectionParty,
+    KsnVoteAuditLog,
+    KsnWitnessAssignment,
+    TpsBallotSubmission,
+    TpsCandidateVote,
+    TpsEvidencePhoto,
+    TpsLocation,
+    TpsPartyVote,
+)
 
 

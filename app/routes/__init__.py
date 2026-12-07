@@ -13,6 +13,7 @@ from app.dpp_integration import dpp_bp
 from app.routes.support import bp as support_bp
 from app.routes.inventory import bp as inventory_bp
 from app.routes.finance import bp as finance_bp
+from app.routes.ksn import bp as ksn_bp
 
 
 def register_blueprints(app):
@@ -32,5 +33,6 @@ def register_blueprints(app):
         support_bp,
         inventory_bp,
         finance_bp,
+        ksn_bp,
     ):
         app.register_blueprint(bp, url_prefix="/api")

@@ -515,8 +515,8 @@ def apply_scope(query, claims: dict, model=Member):
         return query
     role = claims.get("role")
 
-    # Role Inventaris & Wakil Bendahara tidak memiliki akses ke database anggota/struktur politik
-    if role in ("ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA"):
+    # Role Inventaris, Wakil Bendahara, & KSN tidak memiliki akses ke database anggota/struktur politik
+    if role in ("ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA", "KSN"):
         return query.filter(False)
 
     # Anggota biasa tanpa SK HANYA memiliki akses ke data pribadinya sendiri
@@ -561,7 +561,7 @@ def in_scope(claims: dict, dpd=None, dpc=None, dprt=None) -> bool:
     if is_global(claims):
         return True
     role = claims.get("role")
-    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA") or role not in (DPD_ROLES + DPC_ROLES + DPRT_ROLES):
+    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA", "KSN") or role not in (DPD_ROLES + DPC_ROLES + DPRT_ROLES):
         return False
 
     dpd_want = (claims.get("dpdAccess") or "").strip()
@@ -582,6 +582,32 @@ def in_scope(claims: dict, dpd=None, dpc=None, dprt=None) -> bool:
         if not dprt_want or dprt_want in ("ALL", "Pusat/Umum", "-"):
             return False
         if clean_dprt_name(dprt) != clean_dprt_name(dprt_want):
+            return False
+
+    return True
+
+
+def ksn_in_scope(claims: dict, dpd=None, dpc=None, dprt=None) -> bool:
+    """Validasi akses teritorial khusus modul Komisi Saksi NasDem (HANYA SUPER_ADMIN & KSN)."""
+    role = (claims.get("role") or "").strip().upper()
+    if role == "SUPER_ADMIN":
+        return True
+    if role != "KSN":
+        return False
+
+    dpd_want = (claims.get("dpdAccess") or "ALL").strip()
+    if dpd_want and dpd_want not in ("ALL", "-", "Sulawesi Utara"):
+        if not dpd or clean_region_name(dpd) != clean_region_name(dpd_want):
+            return False
+
+    dpc_want = (claims.get("dpcAccess") or "ALL").strip()
+    if dpc_want and dpc_want not in ("ALL", "Umum (DPD)", "-"):
+        if not dpc or clean_region_name(dpc) != clean_region_name(dpc_want):
+            return False
+
+    dprt_want = (claims.get("dprtAccess") or "ALL").strip()
+    if dprt_want and dprt_want not in ("ALL", "Pusat/Umum", "-"):
+        if not dprt or clean_dprt_name(dprt) != clean_dprt_name(dprt_want):
             return False
 
     return True

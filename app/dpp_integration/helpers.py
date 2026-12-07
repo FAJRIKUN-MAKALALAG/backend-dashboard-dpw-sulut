@@ -30,7 +30,7 @@ ATTRIBUTION_FIELDS = (
 
 def _can_use_dpp_ekta(claims: dict) -> bool:
     role = claims.get("role")
-    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA"):
+    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA", "KSN"):
         return False
     return bool(claims.get("canAddMembers", True))
 

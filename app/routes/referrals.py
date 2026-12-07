@@ -123,7 +123,7 @@ def get_my_referral_code():
 
     # Anggota biasa tanpa SK tidak memiliki kode referral & tidak memiliki rekrutmen
     role = claims.get("role", "ADMIN")
-    if role in ("ANGGOTA", "ADMIN_INVENTORY", "WAKIL_BENDAHARA"):
+    if role in ("ANGGOTA", "ADMIN_INVENTORY", "WAKIL_BENDAHARA", "KSN"):
         return jsonify({
             "isMemberLinked": bool(m),
             "kodeReferral": None,

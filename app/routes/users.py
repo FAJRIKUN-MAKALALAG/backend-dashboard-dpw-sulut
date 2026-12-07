@@ -24,6 +24,7 @@ ROLES = (
     "PENGURUS_DPRT",
     "ADMIN_INVENTORY",
     "WAKIL_BENDAHARA",
+    "KSN",
 )
 USER_FIELDS = {
     "id": "id", "member_nik": "memberNik", "nomor_ekta": "nomorEkta", "username": "username",
@@ -60,6 +61,15 @@ def _apply(user: AppUser, data: dict):
                 if user.role == "ADMIN_INVENTORY"
                 else "Wakil Bendahara DPW Sulut"
             )
+    elif user.role == "KSN":
+        if not user.dpd_access:
+            user.dpd_access = "ALL"
+        if not user.dpc_access:
+            user.dpc_access = "ALL"
+        if not user.dprt_access:
+            user.dprt_access = "ALL"
+        if not user.jabatan:
+            user.jabatan = "Pengurus Komisi Saksi NasDem (KSN)"
     if data.get("password"):
         user.password_hash = generate_password_hash(data["password"].strip())
 

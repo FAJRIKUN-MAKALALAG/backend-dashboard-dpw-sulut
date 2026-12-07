@@ -1,0 +1,2801 @@
+[
+  {
+    "dpd": "Kabupaten Bolaang Mongondow",
+    "targetTps": 761,
+    "targetDpt": 182315,
+    "subdistricts": [
+      {
+        "dpc": "Bilalang",
+        "villages": [
+          "Apado",
+          "Bilalang III",
+          "Bilalang III Utara",
+          "Bilalang IV",
+          "Bilalang Baru",
+          "Kolinganga'an",
+          "Tuduaog",
+          "Tuduaog Baru"
+        ]
+      },
+      {
+        "dpc": "Bolaang",
+        "villages": [
+          "Bangomolunow",
+          "Inobonto Dua",
+          "Inobonto Satu",
+          "Komangaan",
+          "Langagon",
+          "Langagon Satu",
+          "Langagon Dua",
+          "Solimandungan Baru",
+          "Solimandungan Dua",
+          "Solimandungan Satu",
+          "Inobonto"
+        ]
+      },
+      {
+        "dpc": "Bolaang Timur",
+        "villages": [
+          "Ambang I",
+          "Ambang II",
+          "Bantik",
+          "Bolaang",
+          "Bolaang Satu",
+          "Lolan",
+          "Lolan Dua",
+          "Tadoy",
+          "Tadoy I"
+        ]
+      },
+      {
+        "dpc": "Dumoga",
+        "villages": [
+          "Bumbungon",
+          "Dumoga Satu",
+          "Kanaan",
+          "Mototabian",
+          "Ponompiaan",
+          "Pusian",
+          "Pusian Barat",
+          "Pusian Selatan",
+          "Serasi",
+          "Siniyung",
+          "Siniyung Satu",
+          "Toruakat"
+        ]
+      },
+      {
+        "dpc": "Dumoga Barat",
+        "villages": [
+          "Doloduo",
+          "Doloduo Dua",
+          "Doloduo Satu",
+          "Doloduo Tiga",
+          "Ikhwan",
+          "Matayangan",
+          "Mekaruo",
+          "Totaut",
+          "Toraut Tengah",
+          "Toraut Utara",
+          "Uuan",
+          "Wangga Baru"
+        ]
+      },
+      {
+        "dpc": "Dumoga Tengah",
+        "villages": [
+          "Ibolian",
+          "Ibolian Satu",
+          "Kinomalingan",
+          "Kosio",
+          "Kosio Timur",
+          "Kosio Barat",
+          "Werdhi Agung",
+          "Werdhi Agung Selatan",
+          "Werdhi Agung Timur",
+          "Werdhi Agung Utara"
+        ]
+      },
+      {
+        "dpc": "Dumoga Tenggara",
+        "villages": [
+          "Bonawang",
+          "Dumara",
+          "Ikuna",
+          "Konarom",
+          "Konarom Barat",
+          "Konarom Utara",
+          "Osion",
+          "Tapadaka Satu",
+          "Tapadaka Timur",
+          "Tapadaka Utara"
+        ]
+      },
+      {
+        "dpc": "Dumoga Timur",
+        "villages": [
+          "Amertha Buana",
+          "Amertha Sari",
+          "Dumoga",
+          "Dumoga II",
+          "Dumoga Empat",
+          "Dumoga Tiga",
+          "Kembang Mertha",
+          "Kembang Sari",
+          "Modomang",
+          "Mogoyunggung",
+          "Mogoyunggung Dua",
+          "Mogoyunggung Satu",
+          "Pinonobatuan",
+          "Pinonobatuan Barat",
+          "Tonom",
+          "Imandi"
+        ]
+      },
+      {
+        "dpc": "Dumoga Utara",
+        "villages": [
+          "Dondomon",
+          "Dondomon Utara",
+          "Dondomon Selatan",
+          "Mopugad Selatan",
+          "Mopugad Selatan Satu",
+          "Mopugad Utara",
+          "Mopugad Utara Satu",
+          "Mopugad Utara Dua",
+          "Mopuya Selatan",
+          "Mopuya Selatan Satu",
+          "Mopuya Selatan Dua",
+          "Mopuya Utara",
+          "Mopuya Utara Satu",
+          "Mopuya Utara Dua",
+          "Tumokang Baru",
+          "Tumokang Timur"
+        ]
+      },
+      {
+        "dpc": "Lolak",
+        "villages": [
+          "Baturapa I",
+          "Baturapa Induk",
+          "Bumbung",
+          "Buntalo Induk",
+          "Buntalo Selatan",
+          "Buntalo Timur",
+          "Diat",
+          "Dulangan",
+          "Labuhan Uki",
+          "Lalow",
+          "Lolak II",
+          "Lolak Induk",
+          "Lolak Tombolango",
+          "Mongkoinit",
+          "Mongkoinit Barat",
+          "Motabang",
+          "Padang Lalow",
+          "Pindol",
+          "Pindolili",
+          "Pinogaluman",
+          "Pinogalum Timur",
+          "Sauk",
+          "Solog",
+          "Tandu",
+          "Totabuan",
+          "Tuyat"
+        ]
+      },
+      {
+        "dpc": "Lolayan",
+        "villages": [
+          "Abak",
+          "Bakan",
+          "Bombanon",
+          "Kopandakan II",
+          "Lolayan",
+          "Matali Baru",
+          "Mengkang",
+          "Mopait",
+          "Mopusi",
+          "Tanoyan Selatan",
+          "Tanoyan Utara",
+          "Tapa Aog",
+          "Tungoi I",
+          "Tungoi II"
+        ]
+      },
+      {
+        "dpc": "Passi Barat",
+        "villages": [
+          "Bintau",
+          "Bulud",
+          "Inuai",
+          "Lobong",
+          "Muntoi Induk",
+          "Muntoi Timur",
+          "Otam",
+          "Otam Barat",
+          "Passi 1",
+          "Passi 2",
+          "Poyuyanan",
+          "Wangga",
+          "Wangga Satu"
+        ]
+      },
+      {
+        "dpc": "Passi Timur",
+        "villages": [
+          "Insil",
+          "Insil Baru",
+          "Manembo",
+          "Mobuya",
+          "Pangian",
+          "Pangian Barat",
+          "Pangian Tengah",
+          "Poopo",
+          "Poopo Barat",
+          "Poopo Selatan",
+          "Sinsingon",
+          "Sinsingon Barat",
+          "Sinsingon Timur"
+        ]
+      },
+      {
+        "dpc": "Poigar",
+        "villages": [
+          "Gogaluman",
+          "Mariri Baru",
+          "Mariri I",
+          "Mariri II",
+          "Mariri Lama",
+          "Mondatong",
+          "Mondatong Baru",
+          "Nanasi",
+          "Nanasi Timur",
+          "Nonapan",
+          "Nonapan Baru",
+          "Nonapan I",
+          "Nonapan II",
+          "Poigar",
+          "Poigar II",
+          "Poigar III",
+          "Pomoman",
+          "Tanjung Mariri",
+          "Tiberias",
+          "Wineru"
+        ]
+      },
+      {
+        "dpc": "Sangtombolang",
+        "villages": [
+          "Ayong",
+          "Babo",
+          "Batumera",
+          "Bolangat",
+          "Bolangat Timur",
+          "Cempaka",
+          "Domisil Moonow",
+          "Lolanan",
+          "Maelang",
+          "Pangi",
+          "Pangi Timur",
+          "Pasir Putih"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Minahasa",
+    "targetTps": 1168,
+    "targetDpt": 265000,
+    "subdistricts": [
+      {
+        "dpc": "Eris",
+        "villages": [
+          "Eris",
+          "Maumbi",
+          "Ranomerut",
+          "Tandengan",
+          "Tandengan Satu",
+          "Telap",
+          "Toliang Oki",
+          "Watumea"
+        ]
+      },
+      {
+        "dpc": "Kakas",
+        "villages": [
+          "Kaweng",
+          "Kayuwatu",
+          "Mahembang",
+          "Makalelon",
+          "Pahaleten",
+          "Paslaten",
+          "Rinondor",
+          "Sendangan",
+          "Talikuran",
+          "Toulimembet",
+          "Tounelet",
+          "Tumpaan",
+          "Wineru"
+        ]
+      },
+      {
+        "dpc": "Kakas Barat",
+        "villages": [
+          "Bukittinggi",
+          "Kalawiran",
+          "Panasen",
+          "Passo",
+          "Simbel",
+          "Totolan",
+          "Touliang",
+          "Tountimomor",
+          "Wailang",
+          "Wasian"
+        ]
+      },
+      {
+        "dpc": "Kawangkoan",
+        "villages": [
+          "Kanonang Tiga",
+          "Tondegesan",
+          "Tondegesan Satu",
+          "Tondegesan Dua",
+          "Kinali",
+          "Kinali Satu",
+          "Sendangan",
+          "Sendangan Selatan",
+          "Sendangan Utara",
+          "Uner Satu"
+        ]
+      },
+      {
+        "dpc": "Kawangkoan Barat",
+        "villages": [
+          "Kanonang Satu",
+          "Kanonang Dua",
+          "Kanonang Empat",
+          "Kanonang Lima",
+          "Kayuuwi",
+          "Kayuuwi Satu",
+          "Ranolambot",
+          "Tombasian Atas",
+          "Tombasian Atas Satu",
+          "Tombasian Bawah"
+        ]
+      },
+      {
+        "dpc": "Kawangkoan Utara",
+        "villages": [
+          "Kiawa Dua",
+          "Kiawa Dua Barat",
+          "Kiawa Dua Timur",
+          "Kiawa Satu",
+          "Kiawa Satu Barat",
+          "Kiawa Satu Utara",
+          "Talikuran",
+          "Talikuran Barat",
+          "Talikuran Utara",
+          "Uner"
+        ]
+      },
+      {
+        "dpc": "Kombi",
+        "villages": [
+          "Kalawiran",
+          "Kayu Besi",
+          "Kinaleosan",
+          "Kolongan",
+          "Kolongan Satu",
+          "Kombi",
+          "Lalumpe",
+          "Makalisung",
+          "Ranowangko Dua",
+          "Rerer",
+          "Rerer Satu",
+          "Sawangan",
+          "Tulap"
+        ]
+      },
+      {
+        "dpc": "Langowan Barat",
+        "villages": [
+          "Ampreng",
+          "Kopiwangker",
+          "Koyawas",
+          "Lowian",
+          "Noongan",
+          "Noongan Dua",
+          "Noongan Tiga",
+          "Paslaten",
+          "Raringis",
+          "Raranon",
+          "Raranon Selatan",
+          "Raranon Utara",
+          "Tounelet",
+          "Tumaratas",
+          "Tumaratas Dua",
+          "Walewangko"
+        ]
+      },
+      {
+        "dpc": "Langowan Selatan",
+        "villages": [
+          "Atep",
+          "Atep Satu",
+          "Kaayuran Atas",
+          "Kaayuran Bawah",
+          "Kawatak",
+          "Manembo",
+          "Palamba",
+          "Rumbia",
+          "Temboan",
+          "Winebetan"
+        ]
+      },
+      {
+        "dpc": "Langowan Timur",
+        "villages": [
+          "Amongena I",
+          "Amongena II",
+          "Amongena III",
+          "Karondoran",
+          "Sumarayar",
+          "Teep",
+          "Waleure",
+          "Wolaang"
+        ]
+      },
+      {
+        "dpc": "Langowan Utara",
+        "villages": [
+          "Karumenga",
+          "Taraitak",
+          "Taraitak Satu",
+          "Tempang I",
+          "Tempang II",
+          "Tempang III",
+          "Toraget",
+          "Walantakan"
+        ]
+      },
+      {
+        "dpc": "Lembean Timur",
+        "villages": [
+          "Atep Oki",
+          "Kaleosan",
+          "Kapataran",
+          "Kapataran I",
+          "Karor",
+          "Kayuroya",
+          "Parentek",
+          "Seretan",
+          "Seretan Timu",
+          "Watulaney",
+          "Watulaney Amian"
+        ]
+      },
+      {
+        "dpc": "Mandolang",
+        "villages": [
+          "Agotey",
+          "Kalasey Dua",
+          "Kalasey Satu",
+          "Koha",
+          "Koha Barat",
+          "Koha Selatan",
+          "Koha Timur",
+          "Tateli",
+          "Tateli I",
+          "Tateli II",
+          "Tateli III",
+          "Tateli Weru"
+        ]
+      },
+      {
+        "dpc": "Pineleng",
+        "villages": [
+          "Kali",
+          "Kali Selatan",
+          "Lotta",
+          "Pineleng Dua",
+          "Pineleng Dua Indah",
+          "Pineleng Satu",
+          "Pineleng Satu Timur",
+          "Sea",
+          "Sea I",
+          "Sea II",
+          "Sea Mitra",
+          "Sea Tumpengan",
+          "Warembungan",
+          "Winangun Atas"
+        ]
+      },
+      {
+        "dpc": "Remboken",
+        "villages": [
+          "Kaima",
+          "Kasuratan",
+          "Leleko",
+          "Parepei",
+          "Paslaten",
+          "Pulutan",
+          "Sendangan",
+          "Sinuian",
+          "Talikuran",
+          "Tampusu",
+          "Timu"
+        ]
+      },
+      {
+        "dpc": "Sonder",
+        "villages": [
+          "Kauneran",
+          "Kauneran I",
+          "Kolongan Atas",
+          "Kolongan Atas I",
+          "Kolongan Atas II",
+          "Leilem",
+          "Leilem I",
+          "Leilem II",
+          "Rambunan",
+          "Rambunan Amian",
+          "Sawangan",
+          "Sendangan",
+          "Sendangan I",
+          "Talikuran",
+          "Talikuran I",
+          "Timbukar",
+          "Tincep",
+          "Tounelet",
+          "Tounelet I"
+        ]
+      },
+      {
+        "dpc": "Tombariri",
+        "villages": [
+          "Borgo",
+          "Kumu",
+          "Mokupa",
+          "Pinasungkulan",
+          "Poopoh",
+          "Ranowangko",
+          "Sarani Matani",
+          "Senduk",
+          "Tambala",
+          "Teling"
+        ]
+      },
+      {
+        "dpc": "Tombariri Timur",
+        "villages": [
+          "Lemoh",
+          "Lemoh Barat",
+          "Lemoh Timur",
+          "Lemoh Uner",
+          "Lolah",
+          "Lolah Dua",
+          "Lolah Satu",
+          "Lolah Tiga",
+          "Ranotongkor",
+          "Ranotongkor Timur"
+        ]
+      },
+      {
+        "dpc": "Tombulu",
+        "villages": [
+          "Kamangta",
+          "Kembes Dua",
+          "Kembes Satu",
+          "Koka",
+          "Rumengkor",
+          "Rumengkor I",
+          "Rumengkor II",
+          "Sawangan",
+          "Suluan",
+          "Tikela",
+          "Tombuluan"
+        ]
+      },
+      {
+        "dpc": "Tompaso",
+        "villages": [
+          "Kamanga",
+          "Kamanga Satu",
+          "Liba",
+          "Sendangan II",
+          "Talikuran",
+          "Tember",
+          "Tempok",
+          "Tempok Selatan",
+          "Tolok",
+          "Tolok Satu"
+        ]
+      },
+      {
+        "dpc": "Tompaso Barat",
+        "villages": [
+          "Pinabetengan",
+          "Pinabetengan Selatan",
+          "Pinabetengan Utara",
+          "Pinaesaan",
+          "Tompaso Dua",
+          "Tompaso Dua Utara",
+          "Tonsewer",
+          "Tonsewer Selatan",
+          "Touure",
+          "Touure Dua"
+        ]
+      },
+      {
+        "dpc": "Tondano Barat",
+        "villages": [
+          "Masarang",
+          "Rerewokan",
+          "Rinegetan",
+          "Roong",
+          "Tounkuramber",
+          "Tuutu",
+          "Watulambot",
+          "Wawalintouan",
+          "Wewelen"
+        ]
+      },
+      {
+        "dpc": "Tondano Selatan",
+        "villages": [
+          "Koya",
+          "Maesa Unima",
+          "Peleloan",
+          "Tataaran I",
+          "Tataaran II",
+          "Tataaran Patar",
+          "Tounsaru",
+          "Urongo"
+        ]
+      },
+      {
+        "dpc": "Tondano Timur",
+        "villages": [
+          "Katinggolan",
+          "Kendis",
+          "Kiniar",
+          "Liningaan",
+          "Luaan",
+          "Makalonsouw",
+          "Papakelan",
+          "Ranowangko",
+          "Taler",
+          "Toulour",
+          "Wengkol"
+        ]
+      },
+      {
+        "dpc": "Tondano Utara",
+        "villages": [
+          "Kembuan",
+          "Kembuan Satu",
+          "Tonsea Lama",
+          "Kampung Jawa",
+          "Marawas",
+          "Sasaran",
+          "Sumalangka",
+          "Wulauan"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Kepulauan Sangihe",
+    "targetTps": 462,
+    "targetDpt": 106108,
+    "subdistricts": [
+      {
+        "dpc": "Kendahe",
+        "villages": [
+          "Kawaluso",
+          "Kendahe Dua",
+          "Kendahe Satu",
+          "Lipang",
+          "Mohongsawang",
+          "Pempalaraeng",
+          "Talawid",
+          "Tarianglama"
+        ]
+      },
+      {
+        "dpc": "Kepulauan Marore",
+        "villages": [
+          "Kawio",
+          "Marore",
+          "Matutuang"
+        ]
+      },
+      {
+        "dpc": "Manganitu",
+        "villages": [
+          "Bakalaeng",
+          "Barangka",
+          "Barangkalang",
+          "Belengang",
+          "Bengka",
+          "Hiung",
+          "Karatung I",
+          "Karatung II",
+          "Kauhis",
+          "Lebo",
+          "Mala",
+          "Manumpitaeng",
+          "Nahepese",
+          "Pinebentengang",
+          "Sesiwung",
+          "Taloarane",
+          "Taloarane I",
+          "Tawoali"
+        ]
+      },
+      {
+        "dpc": "Manganitu Selatan",
+        "villages": [
+          "Batunderang",
+          "Bebalang",
+          "Kaluwatu",
+          "Laine",
+          "Lapango",
+          "Lapango I",
+          "Lapepahe",
+          "Lehimi Tariang",
+          "Mawira",
+          "Ngalipaeng I",
+          "Ngalipaeng II",
+          "Pindang",
+          "Sowaeng"
+        ]
+      },
+      {
+        "dpc": "Nusa Tabukan",
+        "villages": [
+          "Bukide",
+          "Bukide Timur",
+          "Nanedakele",
+          "Nanusa",
+          "Nusa"
+        ]
+      },
+      {
+        "dpc": "Tabukan Selatan Tengah",
+        "villages": [
+          "Aha Patung",
+          "Beeng",
+          "Beeng Laut",
+          "Bowone",
+          "Hangke",
+          "Lehupu",
+          "Salurang",
+          "Tambung",
+          "Tenda"
+        ]
+      },
+      {
+        "dpc": "Tabukan Selatan Tenggara",
+        "villages": [
+          "Basauh",
+          "Dalokaweng",
+          "Malisade",
+          "Pintareng",
+          "Sampakang",
+          "Tumalede"
+        ]
+      },
+      {
+        "dpc": "Tabukan Selatan",
+        "villages": [
+          "Batuwingkung",
+          "Bentung",
+          "Binebas",
+          "Birahi",
+          "Bukide",
+          "Bulo",
+          "Kalagheng",
+          "Laotongan",
+          "Lesabe",
+          "Lesabe I",
+          "Malamenggu",
+          "Mandoi",
+          "Palareng",
+          "Simueng"
+        ]
+      },
+      {
+        "dpc": "Tabukan Tengah",
+        "villages": [
+          "Bira",
+          "Biru",
+          "Bowongkali",
+          "Bungalawang",
+          "Gunung",
+          "Kulur I",
+          "Kulur II",
+          "Kuma",
+          "Kuma I",
+          "Malueng",
+          "Miulu",
+          "Palahanaeng",
+          "Pelelangen",
+          "Rendingan",
+          "Sensong",
+          "Talengen",
+          "Tariangbaru",
+          "Timbelang"
+        ]
+      },
+      {
+        "dpc": "Tabukan Utara",
+        "villages": [
+          "Bahu",
+          "Beha",
+          "Bengketang",
+          "Bowongkulu",
+          "Bowongkulu I",
+          "Kalasuge",
+          "Kalekube",
+          "Kalekube I",
+          "Kalurae",
+          "Lenganeng",
+          "Likuang",
+          "Mala",
+          "Moade",
+          "Nahasahabe",
+          "Naha I",
+          "Petta",
+          "Petta Barat",
+          "Petta Selatan",
+          "Petta Timur",
+          "Pusunge",
+          "Raku",
+          "Tarolang",
+          "Tola",
+          "Utaurano"
+        ]
+      },
+      {
+        "dpc": "Tahuna",
+        "villages": [
+          "Apeng Sembeka",
+          "Bungalawang",
+          "Mahena",
+          "Manente",
+          "Santiago",
+          "Sawang Bendar",
+          "Soataloara I",
+          "Soataloara II"
+        ]
+      },
+      {
+        "dpc": "Tahuna Barat",
+        "villages": [
+          "Akembawi",
+          "Angges",
+          "Kolongan Beha",
+          "Kolongan Beha Baru",
+          "Kolongan Mitung",
+          "Pananekeng"
+        ]
+      },
+      {
+        "dpc": "Tahuna Timur",
+        "villages": [
+          "Batulewehe",
+          "Dumuhung",
+          "Enengpahembang",
+          "Lesa",
+          "Tapuang",
+          "Tidore",
+          "Tona I",
+          "Tona II"
+        ]
+      },
+      {
+        "dpc": "Tamako",
+        "villages": [
+          "Balane",
+          "Bebu",
+          "Binala",
+          "Dagho",
+          "Hesang",
+          "Kalama Darat",
+          "Kalinda",
+          "Kalinda I",
+          "Lelipang",
+          "Mahumu",
+          "Mahumu I",
+          "Mahumu II",
+          "Makalakuhe",
+          "Menggawa",
+          "Menggawa II",
+          "Nagha I",
+          "Nagha II",
+          "Pananaru",
+          "Pokol",
+          "Ulungpeliang"
+        ]
+      },
+      {
+        "dpc": "Tatoareng",
+        "villages": [
+          "Dalako Bembanahe",
+          "Kahakitang",
+          "Kalama",
+          "Mahenggetang",
+          "Para",
+          "Para I",
+          "Taleko Batusaiki"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Kepulauan Talaud",
+    "targetTps": 343,
+    "targetDpt": 73479,
+    "subdistricts": [
+      {
+        "dpc": "Beo",
+        "villages": [
+          "Bantik Lama",
+          "Bengel",
+          "Bantik",
+          "Beo",
+          "Beo Barat",
+          "Beo Timur"
+        ]
+      },
+      {
+        "dpc": "Beo Selatan",
+        "villages": [
+          "Matahit",
+          "Niampak",
+          "Niampak Utara",
+          "Pampalu",
+          "Rusoh",
+          "Tarohan",
+          "Tarohan Selatan"
+        ]
+      },
+      {
+        "dpc": "Beo Utara",
+        "villages": [
+          "Awit",
+          "Awit Selatan",
+          "Lobbo",
+          "Lobbo I",
+          "Rae",
+          "Rae Selatan",
+          "Makatara",
+          "Makatara Timur"
+        ]
+      },
+      {
+        "dpc": "Damau",
+        "villages": [
+          "Akas",
+          "Akas Balane",
+          "Birang",
+          "Damau",
+          "Damau Bowone",
+          "Ighik",
+          "Peret",
+          "Taduwale"
+        ]
+      },
+      {
+        "dpc": "Gemeh",
+        "villages": [
+          "Apan",
+          "Arangkaa",
+          "Bambung",
+          "Bambung Timur",
+          "Bannada",
+          "Gemeh",
+          "Gemeh Raamata",
+          "Gemeh Wantane",
+          "Lahu",
+          "Malat",
+          "Malat Utara",
+          "Mamahan",
+          "Mamahan Barat",
+          "Taruan",
+          "Taturan"
+        ]
+      },
+      {
+        "dpc": "Essang",
+        "villages": [
+          "Bulude",
+          "Bulude Selatan",
+          "Essang",
+          "Essang Selatan",
+          "Lalue",
+          "Lalue Tengah",
+          "Lalue Utara",
+          "Maririk"
+        ]
+      },
+      {
+        "dpc": "Essang Selatan",
+        "villages": [
+          "Ambia",
+          "Ambia Utara",
+          "Batumbalango",
+          "Ensem",
+          "Ensem Timur",
+          "Kuma",
+          "Kuma Selatan",
+          "Sambuara",
+          "Sambuara Satu"
+        ]
+      },
+      {
+        "dpc": "Kabaruan",
+        "villages": [
+          "Bulude",
+          "Bulude Selatan",
+          "Kabaruan",
+          "Kabaruan Timur",
+          "Kordakel",
+          "Mangaran",
+          "Pangeran",
+          "Pannulan",
+          "Pantuge",
+          "Pantuge Timur",
+          "Rarange",
+          "Taduna"
+        ]
+      },
+      {
+        "dpc": "Kalongan",
+        "villages": [
+          "Alude",
+          "Kalongan",
+          "Kalongan Selatan",
+          "Kalongan Utara",
+          "Musi I"
+        ]
+      },
+      {
+        "dpc": "Lirung",
+        "villages": [
+          "Musi",
+          "Sereh",
+          "Sereh I",
+          "Talolang",
+          "Lirung",
+          "Lirung I",
+          "Lirung Matane"
+        ]
+      },
+      {
+        "dpc": "Melonguane",
+        "villages": [
+          "Ambela",
+          "Kiama",
+          "Kiama Barat",
+          "Mala",
+          "Mala Timur",
+          "Maredaren Utara",
+          "Sawang",
+          "Sawang Utara",
+          "Tarun",
+          "Tarun Selatan",
+          "Melonguane",
+          "Melonguane Barat",
+          "Melonguane Timur"
+        ]
+      },
+      {
+        "dpc": "Melonguane Timur",
+        "villages": [
+          "Bowombaru",
+          "Bowombaru Tengah",
+          "Bowombaru Utara",
+          "Tule",
+          "Tule Tengah",
+          "Tule Utara"
+        ]
+      },
+      {
+        "dpc": "Miangas",
+        "villages": [
+          "Miangas"
+        ]
+      },
+      {
+        "dpc": "Moronge",
+        "villages": [
+          "Moronge",
+          "Moronge I",
+          "Moronge II",
+          "Moronge Selatan",
+          "Moronge Selatan I",
+          "Moronge Selatan II"
+        ]
+      },
+      {
+        "dpc": "Nanusa",
+        "villages": [
+          "Dampulis",
+          "Dampulis Selatan",
+          "Kakorotan",
+          "Karatung",
+          "Karatung Selatan",
+          "Karatung Tengah",
+          "Laluhe",
+          "Marampit",
+          "Marampit Timur"
+        ]
+      },
+      {
+        "dpc": "Pulutan",
+        "villages": [
+          "Daran",
+          "Daran Utara",
+          "Pulutan",
+          "Pulutan Selatan",
+          "Pulutan Utara"
+        ]
+      },
+      {
+        "dpc": "Rainis",
+        "villages": [
+          "Alo",
+          "Alo Utara",
+          "Bantane",
+          "Bantane Utara",
+          "Nunu",
+          "Nunu Utara",
+          "Parangen",
+          "Rainis",
+          "Rainis Baru Penga",
+          "Tabang",
+          "Tabang Barat"
+        ]
+      },
+      {
+        "dpc": "Salibabu",
+        "villages": [
+          "Balang",
+          "Bitunuris",
+          "Bitunuris Selatan",
+          "Dalum",
+          "Salibabu",
+          "Salibabu Utara"
+        ]
+      },
+      {
+        "dpc": "Tampan' Amma",
+        "villages": [
+          "Ammat",
+          "Ammat Selatan",
+          "Binalang",
+          "Binalang Timur",
+          "Dapalan",
+          "Dapihe",
+          "Ganalo",
+          "Riung",
+          "Riung Utara",
+          "Tuabatu",
+          "Tuabatu Barat"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Minahasa Selatan",
+    "targetTps": 736,
+    "targetDpt": 173269,
+    "subdistricts": [
+      {
+        "dpc": "Amurang",
+        "villages": [
+          "Ranoketang Tua",
+          "Kilometer 3",
+          "Bitung",
+          "Buyungon",
+          "Lewet",
+          "Ranoyapo",
+          "Uwuran I",
+          "Uwuran II"
+        ]
+      },
+      {
+        "dpc": "Amurang Barat",
+        "villages": [
+          "Elusan",
+          "Kapitu",
+          "Pondos",
+          "Desa Rumoong Bawah",
+          "Teep",
+          "Teep Trans",
+          "Tewasen",
+          "Wakan",
+          "Kawangkoan Bawah",
+          "Kel. Rumoong Bawah"
+        ]
+      },
+      {
+        "dpc": "Amurang Timur",
+        "villages": [
+          "Kota Menara",
+          "Lopana",
+          "Lopana I",
+          "Malenos Baru",
+          "Maliku",
+          "Maliku I",
+          "Pinaling",
+          "Ritey",
+          "Pondang",
+          "Ranomea"
+        ]
+      },
+      {
+        "dpc": "Kumelembuai",
+        "villages": [
+          "Kumelembuai",
+          "Kumelembuai Atas",
+          "Kumelembuai Dua",
+          "Kumelembuai Satu",
+          "Lolombulan Makasili",
+          "Makasili",
+          "Malola",
+          "Malola Satu"
+        ]
+      },
+      {
+        "dpc": "Maesaan",
+        "villages": [
+          "Bojonegoro",
+          "Kinamang",
+          "Kinamang I",
+          "Kinaweruan",
+          "Liningaan",
+          "Lowian",
+          "Lowian I",
+          "Tambelang",
+          "Temboan",
+          "Tumani",
+          "Tumani Selatan",
+          "Tumani Utara"
+        ]
+      },
+      {
+        "dpc": "Modoinding",
+        "villages": [
+          "Kakenturan",
+          "Kakenturan Barat",
+          "Linelean",
+          "Makaaruyen",
+          "Mokobang",
+          "Palelon",
+          "Pinasungkulan",
+          "Pinasungkulan Utara",
+          "Sinisir",
+          "Wulurmaatus"
+        ]
+      },
+      {
+        "dpc": "Motoling",
+        "villages": [
+          "Lalumpe",
+          "Picuan Baru",
+          "Raanan Lama",
+          "Motoling",
+          "Motoling Dua",
+          "Motoling Mawale",
+          "Motoling Satu"
+        ]
+      },
+      {
+        "dpc": "Motoling Barat",
+        "villages": [
+          "Keroit",
+          "Raanan Baru",
+          "Raanan Baru Dua",
+          "Raanan Baru Satu",
+          "Tondey",
+          "Tondey Dua",
+          "Tondey Satu",
+          "Toyopon"
+        ]
+      },
+      {
+        "dpc": "Motoling Timur",
+        "villages": [
+          "Karimbow",
+          "Karimbow Talikuran",
+          "Picuan",
+          "Picuan Satu",
+          "Tokin",
+          "Tokin Baru",
+          "Wanga",
+          "Wanga Amongena"
+        ]
+      },
+      {
+        "dpc": "Ranoyapo",
+        "villages": [
+          "Beringin",
+          "Lompad",
+          "Lompad Baru",
+          "Mopolo",
+          "Mopolo Esa",
+          "Pontak",
+          "Pontak Satu",
+          "Poopo",
+          "Poopo Barat",
+          "Poopo Utara",
+          "Powalutan",
+          "Ranoyapo"
+        ]
+      },
+      {
+        "dpc": "Sinonsayang",
+        "villages": [
+          "Aergale",
+          "Blongko",
+          "Boyong Pante",
+          "Boyong Pante Dua",
+          "Durian",
+          "Ongkaw Dua",
+          "Ongkaw Satu",
+          "Ongkaw Tiga",
+          "Poigar Dua",
+          "Poigar Satu",
+          "Tanamon",
+          "Tanamon Utara",
+          "Tiniwangko"
+        ]
+      },
+      {
+        "dpc": "Suluun Tareran",
+        "villages": [
+          "Kapoya",
+          "Kapoya I",
+          "Pinapalangkow",
+          "Suluun Dua",
+          "Suluun Empat",
+          "Suluun Satu",
+          "Suluun Tiga",
+          "Talaitad",
+          "Talaitad Utara"
+        ]
+      },
+      {
+        "dpc": "Tareran",
+        "villages": [
+          "Kaneyan",
+          "Koreng",
+          "Lansot",
+          "Lansot Timur",
+          "Pinamorongan",
+          "Rumoong Atas",
+          "Rumoong Atas Dua",
+          "Tumaluntung",
+          "Tumaluntung I",
+          "Wiau Lapi",
+          "Wiau Lapi Barat",
+          "Wuwuk",
+          "Wuwuk Barat"
+        ]
+      },
+      {
+        "dpc": "Tatapaan",
+        "villages": [
+          "Arakan",
+          "Bajo",
+          "Paslaten",
+          "Paslaten Satu",
+          "Popareng",
+          "Pungkol",
+          "Rap-Rap",
+          "Sondaken",
+          "Sulu",
+          "Wawona",
+          "Wawontulap"
+        ]
+      },
+      {
+        "dpc": "Tenga",
+        "villages": [
+          "Boyong Atas",
+          "Molinow",
+          "Pakuure",
+          "Pakuure Dua",
+          "Pakuure Kinamang",
+          "Pakuure Satu",
+          "Pakuure Tiga",
+          "Pakuure Tinanian",
+          "Pakuweru",
+          "Pakuweru Utara",
+          "Radey",
+          "Sapa",
+          "Sapa Barat",
+          "Sapa Timur",
+          "Tawaang",
+          "Tawaang Barat",
+          "Tawaang Timur",
+          "Tenga"
+        ]
+      },
+      {
+        "dpc": "Tompaso Baru",
+        "villages": [
+          "Karowa",
+          "Kinalawiran",
+          "Liandok",
+          "Lindangan",
+          "Pinaesaan",
+          "Raraatean",
+          "Sion",
+          "Tompaso Baru Dua",
+          "Tompaso Baru Satu",
+          "Torout"
+        ]
+      },
+      {
+        "dpc": "Tumpaan",
+        "villages": [
+          "Lelema",
+          "Matani",
+          "Matani Satu",
+          "Munte",
+          "Popontolen",
+          "Tangkuney",
+          "Tumpaan",
+          "Tumpaan Baru",
+          "Tumpaan Dua",
+          "Tumpaan Satu"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Minahasa Utara",
+    "targetTps": 669,
+    "targetDpt": 164639,
+    "subdistricts": [
+      {
+        "dpc": "Airmadidi",
+        "villages": [
+          "Sampiri",
+          "Sawangan",
+          "Tanggari",
+          "Airmadidi Atas",
+          "Airmadidi Bawah",
+          "Rap-Rap",
+          "Sarongsong Dua",
+          "Sarongsong Satu",
+          "Sukur"
+        ]
+      },
+      {
+        "dpc": "Dimembe",
+        "villages": [
+          "Dimembe",
+          "Klabat",
+          "Laikit",
+          "Lumpias",
+          "Matungkas",
+          "Pinilih",
+          "Tatelu Rondor",
+          "Tatelu Satu",
+          "Tetey",
+          "Warukapas",
+          "Wasian"
+        ]
+      },
+      {
+        "dpc": "Kalawat",
+        "villages": [
+          "Kalawat",
+          "Kaleosan",
+          "Kawangkoan",
+          "Kawangkoan Baru",
+          "Kolongan",
+          "Kolongan Tetempangan",
+          "Kuwil",
+          "Maumbi",
+          "Suwaan",
+          "Watutumou I",
+          "Watutumou II",
+          "Watutumou III"
+        ]
+      },
+      {
+        "dpc": "Kauditan",
+        "villages": [
+          "Kaasar",
+          "Kaima",
+          "Karegesan",
+          "Kauditan Dua",
+          "Kauditan Satu",
+          "Kawiley",
+          "Lembean",
+          "Paslaten",
+          "Treman",
+          "Tumaluntung",
+          "Watudambo",
+          "Watudambo Dua"
+        ]
+      },
+      {
+        "dpc": "Kema",
+        "villages": [
+          "Kema Dua",
+          "Kema Satu",
+          "Kema Tiga",
+          "Lansot",
+          "Lilang",
+          "Makalisung",
+          "Tontaalete",
+          "Tontaalete Rok-rok",
+          "Waleo",
+          "Waleo Dua"
+        ]
+      },
+      {
+        "dpc": "Likupang Barat",
+        "villages": [
+          "Airbanua",
+          "Bahoi",
+          "Bulutui",
+          "Gangga Dua",
+          "Gangga Satu",
+          "Jayakarsa",
+          "Kinabuhutan",
+          "Maliambao",
+          "Mubune",
+          "Munte",
+          "Palaes",
+          "Paputungan",
+          "Serey",
+          "Sonsilo",
+          "Talise",
+          "Tambun",
+          "Tanah Putih",
+          "Tarabitan",
+          "Termaal",
+          "Wawunian"
+        ]
+      },
+      {
+        "dpc": "Likupang Selatan",
+        "villages": [
+          "Batu",
+          "Kaweruan",
+          "Kokoleh Dua",
+          "Kokoleh Satu",
+          "Paslaten",
+          "Wangurer",
+          "Werot"
+        ]
+      },
+      {
+        "dpc": "Likupang Timur",
+        "villages": [
+          "Ehe",
+          "Kahuku",
+          "Kalinaun",
+          "Kinunang",
+          "Libas",
+          "Lihunu",
+          "Likupang Dua",
+          "Likupang Kampung Ambong",
+          "Likupang Satu",
+          "Maen",
+          "Marinsow",
+          "Pinenek",
+          "Pulisan",
+          "Resetlemen",
+          "Rinondoran",
+          "Sarawet",
+          "Wineru",
+          "Winuri"
+        ]
+      },
+      {
+        "dpc": "Talawaan",
+        "villages": [
+          "Kolongan",
+          "Mapanget",
+          "Paniki Atas",
+          "Paniki Baru",
+          "Patokaan",
+          "Talawaan",
+          "Teep Warisa",
+          "Tumbohon",
+          "Warisa",
+          "Warisa Kampung Baru",
+          "Winetin",
+          "Wusa"
+        ]
+      },
+      {
+        "dpc": "Wori",
+        "villages": [
+          "Budo",
+          "Bulo",
+          "Darunu",
+          "Kima Bajo",
+          "Kulu",
+          "Lansa",
+          "Lantung",
+          "Mantehage Bango",
+          "Mantehage Buhias",
+          "Mantehage Tangkas",
+          "Mantehage Tinongko",
+          "Minaesa",
+          "Nain",
+          "Nain I",
+          "Ponto",
+          "Talawaan Atas",
+          "Talawaan Bantik",
+          "Tatampi",
+          "Tiwoho",
+          "Wori"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Bolaang Mongondow Utara",
+    "targetTps": 277,
+    "targetDpt": 63777,
+    "subdistricts": [
+      {
+        "dpc": "Bintauna",
+        "villages": [
+          "Batulintik",
+          "Bintauna Pantai",
+          "Bunia",
+          "Bunong",
+          "Huntuk",
+          "Kopi",
+          "Kuhanga",
+          "Minanga",
+          "Mome",
+          "Padang",
+          "Padang Barat",
+          "Pimpi",
+          "Talaga",
+          "Voa A",
+          "Vahuta",
+          "Bintauna"
+        ]
+      },
+      {
+        "dpc": "Bolangitang Barat",
+        "villages": [
+          "Bolangitang",
+          "Bolangitang I",
+          "Bolangitang II",
+          "Jambusarang",
+          "Talaga Tomoagu",
+          "Iyok",
+          "Keimanga",
+          "Langi",
+          "Ollot",
+          "Ollot I",
+          "Ollot II",
+          "Paku",
+          "Paku Selatan",
+          "Sonuo",
+          "Talaga",
+          "Tanjung Buaya",
+          "Tote",
+          "Wakat"
+        ]
+      },
+      {
+        "dpc": "Bolangitang Timur",
+        "villages": [
+          "Binjeita",
+          "Binjeita I",
+          "Binjeita II",
+          "Binuanga",
+          "Binuni",
+          "Biontong",
+          "Biontong I",
+          "Biontong II",
+          "Bohabak I",
+          "Bohabak II",
+          "Bohabak III",
+          "Bohabak IV",
+          "Lipu Bogu",
+          "Mokoditek",
+          "Mokoditek I",
+          "Nagara",
+          "Nunuka",
+          "Saleo",
+          "Saleo Satu",
+          "Tanjung Labou"
+        ]
+      },
+      {
+        "dpc": "Kaidipang",
+        "villages": [
+          "Bigo",
+          "Bigo Selatan",
+          "Boroko",
+          "Boroko Timur",
+          "Boroko Utara",
+          "Gihang",
+          "Inomunga",
+          "Inomunga Utara",
+          "Komus II",
+          "Komus Dua Timur",
+          "Kuala",
+          "Kuala Utara",
+          "Pontak",
+          "Soligir",
+          "Solo"
+        ]
+      },
+      {
+        "dpc": "Pinogaluman",
+        "villages": [
+          "Batu Batayo",
+          "Batutajam",
+          "Buko",
+          "Buko Selatan",
+          "Buko Utara",
+          "Busato",
+          "Dalapuli",
+          "Dalapuli Barat",
+          "Dalapuli Timur",
+          "Dengi",
+          "Duini",
+          "Kayuogu",
+          "Komus Satu",
+          "Padango",
+          "Tanjung Sidupa",
+          "Tambulang Pantai",
+          "Tambulang Timur",
+          "Tombulang",
+          "Tontulow",
+          "Tuntung",
+          "Tuntung Timur",
+          "Tuntulow Utara"
+        ]
+      },
+      {
+        "dpc": "Sangkub",
+        "villages": [
+          "Ampeng Sembeka",
+          "Busisingo",
+          "Busisingo Utara",
+          "Mokusato",
+          "Monompia",
+          "Pangkusa",
+          "Sampiro",
+          "Sangkub I",
+          "Sangkub II",
+          "Sangkub III",
+          "Sangkub IV",
+          "Sangkub Timur",
+          "Sangtombolang",
+          "Sidodadi",
+          "Suka Makmur",
+          "Tombolango"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Kepulauan Siau Tagulandang Biaro",
+    "targetTps": 249,
+    "targetDpt": 53389,
+    "subdistricts": [
+      {
+        "dpc": "Biaro",
+        "villages": [
+          "Buang",
+          "Dalinsaheng",
+          "Karungo",
+          "Lamanggo",
+          "Tope"
+        ]
+      },
+      {
+        "dpc": "Siau Barat",
+        "villages": [
+          "Bumbiha",
+          "Kanawong",
+          "Lehi",
+          "Makalehi",
+          "Makalehi Timur",
+          "Makalehi Utara",
+          "Pehe",
+          "Peling",
+          "Pelingsawang",
+          "Ondong",
+          "Paniki",
+          "Paseng"
+        ]
+      },
+      {
+        "dpc": "Siau Barat Selatan",
+        "villages": [
+          "Batusenggo",
+          "Kapeta",
+          "Laghaeng",
+          "Mahuneni",
+          "Makoa",
+          "Talawid",
+          "Tanaki"
+        ]
+      },
+      {
+        "dpc": "Siau Barat Utara",
+        "villages": [
+          "Batubulan",
+          "Hiung",
+          "Kawahang",
+          "Kiawang",
+          "Kinali",
+          "Mini",
+          "Nameng",
+          "Winangun"
+        ]
+      },
+      {
+        "dpc": "Siau Tengah",
+        "villages": [
+          "Beong",
+          "Dompase",
+          "Lai",
+          "Salili"
+        ]
+      },
+      {
+        "dpc": "Siau Timur",
+        "villages": [
+          "Apelawo",
+          "Buise",
+          "Bukide",
+          "Dame",
+          "Dame I",
+          "Deahe",
+          "Kanang",
+          "Karalung",
+          "Karalung Satu",
+          "Lia",
+          "Lia Satu",
+          "Akesimbeka",
+          "Bahu",
+          "Bebali",
+          "Tarorane",
+          "Tatahadeng"
+        ]
+      },
+      {
+        "dpc": "Siau Timur Selatan",
+        "villages": [
+          "Balirangen",
+          "Bandil",
+          "Biau",
+          "Biau Seha",
+          "Binalu",
+          "Buhias",
+          "Kalihiang",
+          "Lahopang",
+          "Mala",
+          "Matole",
+          "Pahepa",
+          "Pangirolong",
+          "Sawang",
+          "Tapile"
+        ]
+      },
+      {
+        "dpc": "Tagulandang",
+        "villages": [
+          "Apengsala",
+          "Barangka Pehe",
+          "Boto",
+          "Haasi",
+          "Laingpatehi",
+          "Lesah",
+          "Lesah Rende",
+          "Mahangiang",
+          "Mohonsawang",
+          "Mulengan",
+          "Pahiama",
+          "Pumpente",
+          "Tulusang",
+          "Bahoi",
+          "Balehumara"
+        ]
+      },
+      {
+        "dpc": "Tagulandang Selatan",
+        "villages": [
+          "Batumawira",
+          "Bira Kimia",
+          "Birarikei",
+          "Buha",
+          "Humbia",
+          "Kisihang"
+        ]
+      },
+      {
+        "dpc": "Tagulandang Utara",
+        "villages": [
+          "Bawo",
+          "Bawoleu",
+          "Bulangan",
+          "Lumbo",
+          "Minanga",
+          "Wo"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Minahasa Tenggara",
+    "targetTps": 385,
+    "targetDpt": 89815,
+    "subdistricts": [
+      {
+        "dpc": "Belang",
+        "villages": [
+          "Belang",
+          "Beringin",
+          "Borgo",
+          "Borgo Satu",
+          "Buku",
+          "Buku Tengah",
+          "Buku Tenggara",
+          "Buku Selatan",
+          "Buku Utara",
+          "Ponosakan Belang",
+          "Ponosakan Indah",
+          "Mangkit",
+          "Molompar",
+          "Molompar Timur",
+          "Molompar Utara",
+          "Tababo",
+          "Tababo Selatan",
+          "Watuliney",
+          "Watuliney Indah",
+          "Watuliney Tengah"
+        ]
+      },
+      {
+        "dpc": "Pasan",
+        "villages": [
+          "Liwutung",
+          "Liwutung Dua",
+          "Liwutung Satu",
+          "Maulit",
+          "Poniki",
+          "Tolombukan",
+          "Tolombukan Barat",
+          "Tolombukan Satu",
+          "Towuntu",
+          "Towuntu Barat",
+          "Towuntu Timur"
+        ]
+      },
+      {
+        "dpc": "Pusomaen",
+        "villages": [
+          "Bentenan",
+          "Bentenan Indah",
+          "Bentenan Satu",
+          "Makalu",
+          "Makalu Selatan",
+          "Minanga",
+          "Minanga Dua",
+          "Minanga Satu",
+          "Minanga Tiga",
+          "Minanga Timur",
+          "Tatengesan",
+          "Tatengesan Satu",
+          "Tumbak",
+          "Tumbak Madani",
+          "Wiau"
+        ]
+      },
+      {
+        "dpc": "Ratahan",
+        "villages": [
+          "Lowu Dua",
+          "Lowu Satu",
+          "Lowu Utara",
+          "Nataan",
+          "Tosuraya",
+          "Tosuraya Barat",
+          "Tosuraya Selatan",
+          "Wawali",
+          "Wawali Pasan",
+          "Rasi",
+          "Rasi Satu"
+        ]
+      },
+      {
+        "dpc": "Ratahan Timur",
+        "villages": [
+          "Pangu",
+          "Pangu Dua",
+          "Pangu Satu",
+          "Wioi",
+          "Wioi Dua",
+          "Wioi Satu",
+          "Wioi Tiga",
+          "Wioi Timur",
+          "Wongkai",
+          "Wongkai Satu"
+        ]
+      },
+      {
+        "dpc": "Ratatotok",
+        "villages": [
+          "Basaan",
+          "Basaan Satu",
+          "Basaan Dua",
+          "Moreah",
+          "Moreah Satu",
+          "Soyowan",
+          "Ratatotok",
+          "Ratatotok Dua",
+          "Ratatotok Muara",
+          "Ratatotok Satu",
+          "Ratatotok Selatan",
+          "Ratatotok Tengah",
+          "Ratatotok Tenggara",
+          "Ratatotok Timur",
+          "Ratatotok Utara"
+        ]
+      },
+      {
+        "dpc": "Silian Raya",
+        "villages": [
+          "Silian",
+          "Silian Barat",
+          "Silian Dua",
+          "Silian Kota",
+          "Silian Satu",
+          "Silian Selatan",
+          "Silian Tengah",
+          "Silian Tiga",
+          "Silian Timur",
+          "Silian Utara"
+        ]
+      },
+      {
+        "dpc": "Tombatu",
+        "villages": [
+          "Betelen",
+          "Betelen Satu",
+          "Kali",
+          "Kali Oki",
+          "Pisa",
+          "Tombatu",
+          "Tombatu Satu",
+          "Tombatu Tiga Selatan",
+          "Tombatu Tiga Timur",
+          "Tonsawang",
+          "Tonsawang Satu"
+        ]
+      },
+      {
+        "dpc": "Tombatu Timur",
+        "villages": [
+          "Esandom",
+          "Esandom Dua",
+          "Esandom Satu",
+          "Molompar",
+          "Molompar Atas",
+          "Molompar Dua",
+          "Molompar Dua Selatan",
+          "Molompar Dua Utara",
+          "Molompar Satu",
+          "Mundung",
+          "Mundung Satu"
+        ]
+      },
+      {
+        "dpc": "Tombatu Utara",
+        "villages": [
+          "Kuyanga",
+          "Kuyanga Satu",
+          "Tombatu Dua",
+          "Tombatu Dua Barat",
+          "Tombatu Dua Tengah",
+          "Tombatu Dua Utara",
+          "Tombatu Tiga",
+          "Tombatu Tiga Tengah",
+          "Winorangian",
+          "Winorangian Atas"
+        ]
+      },
+      {
+        "dpc": "Touluaan",
+        "villages": [
+          "Lobu",
+          "Lobu Atas",
+          "Lobu Dua",
+          "Lobu Kota",
+          "Lobu Satu",
+          "Ranoketang Atas",
+          "Ranoketang Atas Satu",
+          "Toundanou",
+          "Toundanou Atas",
+          "Toundanou Satu"
+        ]
+      },
+      {
+        "dpc": "Touluaan Selatan",
+        "villages": [
+          "Banga",
+          "Bunag",
+          "Kalait",
+          "Kalait Dua",
+          "Kalait Satu",
+          "Kalait Tiga",
+          "Lowantag",
+          "Ranoako",
+          "Suhuyon",
+          "Tambelang"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Bolaang Mongondow Selatan",
+    "targetTps": 230,
+    "targetDpt": 52834,
+    "subdistricts": [
+      {
+        "dpc": "Bolaang Uki",
+        "villages": [
+          "Dudepo",
+          "Dudepo Barat",
+          "Molibagu",
+          "Pinolantungan",
+          "Pintadia",
+          "Popodu",
+          "Salongo",
+          "Salongo Barat",
+          "Salongo Timur",
+          "Soguo",
+          "Sondana",
+          "Tabilaa",
+          "Tangagah",
+          "Tolondadu",
+          "Tolondadu I",
+          "Tolondadu II",
+          "Toluaya"
+        ]
+      },
+      {
+        "dpc": "Pinolosian",
+        "villages": [
+          "Ilomata",
+          "Kombot",
+          "Kombot Timur",
+          "Linawan",
+          "Linawan I",
+          "Lungkap",
+          "Nunuk",
+          "Pinolosian",
+          "Pinolosian Selatan",
+          "Tolotoyon"
+        ]
+      },
+      {
+        "dpc": "Pinolosian Tengah",
+        "villages": [
+          "Adow",
+          "Adow Selatan",
+          "Deaga",
+          "Mataindo",
+          "Mataindo Utara",
+          "Tobayagan",
+          "Tobayagan Selatan",
+          "Torosik"
+        ]
+      },
+      {
+        "dpc": "Pinolosian Timur",
+        "villages": [
+          "Dayow",
+          "Dumagin A",
+          "Dumagin B",
+          "Iligon",
+          "Matandoi",
+          "Matandoi Selatan",
+          "Modisi",
+          "Onggunoi",
+          "Onggunoi Selatan",
+          "Perjuangan",
+          "Pidung",
+          "Posilagon"
+        ]
+      },
+      {
+        "dpc": "Posigadan",
+        "villages": [
+          "Iloheluma",
+          "Inosota",
+          "Lion",
+          "Luwoo",
+          "Manggadaa",
+          "Meyambanga",
+          "Meyambanga Timur",
+          "Momalia I",
+          "Momalia II",
+          "Momalia III",
+          "Molosipat",
+          "Pilolahunga",
+          "Saibuah",
+          "Sakti",
+          "Sinombayuga",
+          "Tonala"
+        ]
+      },
+      {
+        "dpc": "Helumo",
+        "villages": [
+          "Bakida",
+          "Biniha",
+          "Biniha Selatan",
+          "Biniha Timur",
+          "Duminanga",
+          "Halabolu",
+          "Motolohu",
+          "Pangia",
+          "Sinandaka",
+          "Soputa",
+          "Trans Patoa"
+        ]
+      },
+      {
+        "dpc": "Tomini",
+        "villages": [
+          "Botuliodu",
+          "Milangodaa",
+          "Milangodaa Barat",
+          "Milangodaa Utara",
+          "Nunuka Raya",
+          "Pakuku Jaya",
+          "Tolutu"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kabupaten Bolaang Mongondow Timur",
+    "targetTps": 257,
+    "targetDpt": 62321,
+    "subdistricts": [
+      {
+        "dpc": "Kotabunan",
+        "villages": [
+          "Bukaka",
+          "Bulawan",
+          "Bulawan Dua",
+          "Bulawan Satu",
+          "Buyat",
+          "Buyat I",
+          "Buyat II",
+          "Buyat Barat",
+          "Buyat Selatan",
+          "Buyat Tengah",
+          "Kotabunan",
+          "Kotabunan Barat",
+          "Kotabunan Selatan",
+          "Paret",
+          "Paret Timur"
+        ]
+      },
+      {
+        "dpc": "Modayag",
+        "villages": [
+          "Badaro",
+          "Buyandi",
+          "Candi Rejo",
+          "Lanut",
+          "Liberia",
+          "Liberia Timur",
+          "Modayag",
+          "Modayag II",
+          "Modayag III",
+          "Purworejo Tengah",
+          "Purworejo Timur",
+          "Purworejo Barat",
+          "Sumber Rejo",
+          "Tobongon"
+        ]
+      },
+      {
+        "dpc": "Modayag Barat",
+        "villages": [
+          "Bangunan Wuwuk",
+          "Bangunan Wuwuk Timur",
+          "Bongkudai",
+          "Bongkudai Barat",
+          "Moyongkota",
+          "Moyongkota Baru",
+          "Moonow",
+          "Inaton",
+          "Pinonobatuan",
+          "Tangaton"
+        ]
+      },
+      {
+        "dpc": "Mooat",
+        "villages": [
+          "Bongkudai Baru",
+          "Bongkudai Selatan",
+          "Bongkudai Timur",
+          "Bongkudai Utara",
+          "Guaan",
+          "Kokapoi",
+          "Kokapoi Timur",
+          "Mokitompia",
+          "Mooat",
+          "Mototompian"
+        ]
+      },
+      {
+        "dpc": "Motongkad",
+        "villages": [
+          "Atoga",
+          "Atoga Timur",
+          "Jiko",
+          "Jiko Utara",
+          "Molobog",
+          "Molobog Barat",
+          "Molobog Timur",
+          "Motongkad",
+          "Motongkad Selatan",
+          "Motongkad Tengah",
+          "Motongkad Utara"
+        ]
+      },
+      {
+        "dpc": "Nuangan",
+        "villages": [
+          "Bai",
+          "Idumun",
+          "Iyok",
+          "Jiko Belanga",
+          "Loyow",
+          "Matabulu",
+          "Matabulu Timur",
+          "Nuangan",
+          "Nuangan I",
+          "Nuangan Barat",
+          "Nuangan Selatan"
+        ]
+      },
+      {
+        "dpc": "Tutuyan",
+        "villages": [
+          "Dodap",
+          "Dodop Pantai",
+          "Dodop Mikasa",
+          "Kayumoyondi",
+          "Togid",
+          "Tombolikat",
+          "Tombolikat Timur",
+          "Tutuyan",
+          "Tutuyan II",
+          "Tutuyan III"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kota Manado",
+    "targetTps": 1371,
+    "targetDpt": 353325,
+    "subdistricts": [
+      {
+        "dpc": "Bunaken",
+        "villages": [
+          "Bailang",
+          "Meras",
+          "Molas",
+          "Pandu",
+          "Tongkaina"
+        ]
+      },
+      {
+        "dpc": "Bunaken Kepulauan",
+        "villages": [
+          "Alung Banua",
+          "Bunaken",
+          "Manado Tua I",
+          "Manado Tua II"
+        ]
+      },
+      {
+        "dpc": "Malalayang",
+        "villages": [
+          "Bahu",
+          "Batu Kota",
+          "Kleak",
+          "Malalayang I",
+          "Malalayang I Barat",
+          "Malalayang I Timur",
+          "Malalayang II",
+          "Winangun I",
+          "Winangun II"
+        ]
+      },
+      {
+        "dpc": "Mapanget",
+        "villages": [
+          "Bengkol",
+          "Buha",
+          "Kairagi I",
+          "Kairagi II",
+          "Kima Atas",
+          "Lapangan",
+          "Mapanget Barat",
+          "Paniki Bawah",
+          "Paniki I",
+          "Paniki II"
+        ]
+      },
+      {
+        "dpc": "Paal Dua",
+        "villages": [
+          "Dendengan Dalam",
+          "Dendengan Luar",
+          "Kairagi Weru",
+          "Malendeng",
+          "Paal II",
+          "Perkamil",
+          "Ranomuut"
+        ]
+      },
+      {
+        "dpc": "Sario",
+        "villages": [
+          "Ranotana",
+          "Sario",
+          "Sario Kotabaru",
+          "Sario Tumpaan",
+          "Sario Utara",
+          "Titiwungan Selatan",
+          "Titiwungan Utara"
+        ]
+      },
+      {
+        "dpc": "Singkil",
+        "villages": [
+          "Karame",
+          "Ketang Baru",
+          "Kombos Barat",
+          "Kombos Timur",
+          "Singkil I",
+          "Singkil II",
+          "Ternate Baru",
+          "Ternate Tanjung",
+          "Wawonasa"
+        ]
+      },
+      {
+        "dpc": "Tikala",
+        "villages": [
+          "Banjer",
+          "Paal IV",
+          "Taas",
+          "Tikala Ares",
+          "Tikala Baru"
+        ]
+      },
+      {
+        "dpc": "Tuminting",
+        "villages": [
+          "Bitung Karangria",
+          "Islam",
+          "Maasing",
+          "Mahawu",
+          "Sindulang I",
+          "Sindulang II",
+          "Sumompo",
+          "Tuminting",
+          "Tumumpa I",
+          "Tumumpa II"
+        ]
+      },
+      {
+        "dpc": "Wanea",
+        "villages": [
+          "Bumi Nyiur",
+          "Karombasan Selatan",
+          "Karombasan Utara",
+          "Pakowa",
+          "Ranotana Weru",
+          "Tanjung Batu",
+          "Teling Atas",
+          "Tingkulu",
+          "Wanea"
+        ]
+      },
+      {
+        "dpc": "Wenang",
+        "villages": [
+          "Bumi Beringin",
+          "Calaca",
+          "Istiqlal",
+          "Komo Luar",
+          "Lawangirung",
+          "Mahakeret Barat",
+          "Mahakeret Timur",
+          "Pinaesaan",
+          "Teling Bawah",
+          "Tikala Kumaraka",
+          "Wenang Selatan",
+          "Wenang Utara"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kota Bitung",
+    "targetTps": 680,
+    "targetDpt": 166153,
+    "subdistricts": [
+      {
+        "dpc": "Aertembaga",
+        "villages": [
+          "Aertembaga I",
+          "Aertembaga II",
+          "Kasawari",
+          "Makawidey",
+          "Pateten I",
+          "Pateten II",
+          "Pinangunian",
+          "Tandurusa",
+          "Winenet I",
+          "Winenet II"
+        ]
+      },
+      {
+        "dpc": "Girian",
+        "villages": [
+          "Girian Atas",
+          "Girian Bawah",
+          "Girian Indah",
+          "Girian Permai",
+          "Girian Weru I",
+          "Girian Weru II",
+          "Wangurer"
+        ]
+      },
+      {
+        "dpc": "Lembeh Selatan",
+        "villages": [
+          "Batulubang",
+          "Dorbolaang",
+          "Kelapa Dua",
+          "Pancuran",
+          "Papusungan",
+          "Pasir Panjang",
+          "Paudean"
+        ]
+      },
+      {
+        "dpc": "Lembeh Utara",
+        "villages": [
+          "Batukota",
+          "Binuang",
+          "Gunung Woka",
+          "Kareko",
+          "Lirang",
+          "Mawali",
+          "Motto",
+          "Nusu",
+          "Pintukota",
+          "Posokan"
+        ]
+      },
+      {
+        "dpc": "Madidir",
+        "villages": [
+          "Kadoodan",
+          "Madidir Unet",
+          "Madidir Ure",
+          "Madidir Weru",
+          "Paceda",
+          "Wangurer Barat",
+          "Wangurer Timur",
+          "Wangurer Utara"
+        ]
+      },
+      {
+        "dpc": "Maesa",
+        "villages": [
+          "Bitung Barat I",
+          "Bitung Barat II",
+          "Bitung Tengah",
+          "Bitung Timur",
+          "Kakenturan I",
+          "Kakenturan II",
+          "Pakadoodan",
+          "Pateten III"
+        ]
+      },
+      {
+        "dpc": "Matuari",
+        "villages": [
+          "Manembo-Nembo",
+          "Manembo-Nembo Atas",
+          "Manembo-Nembo Tengah",
+          "Sagerat",
+          "Sagerat Weru I",
+          "Sagerat Weru II",
+          "Tanjung Merah",
+          "Tendeki"
+        ]
+      },
+      {
+        "dpc": "Ranowulu",
+        "villages": [
+          "Apela I",
+          "Apela II",
+          "Batuputih Atas",
+          "Batuputih Bawah",
+          "Danowudu",
+          "Duasadara",
+          "Karondoran",
+          "Kumeresot",
+          "Pinasungkulan",
+          "Pinokalan",
+          "Tewaan"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kota Tomohon",
+    "targetTps": 301,
+    "targetDpt": 79211,
+    "subdistricts": [
+      {
+        "dpc": "Tomohon Barat",
+        "villages": [
+          "Taratara",
+          "Taratara I",
+          "Taratara II",
+          "Taratara III",
+          "Woloan I",
+          "Woloan I Utara",
+          "Woloan II",
+          "Woloan III"
+        ]
+      },
+      {
+        "dpc": "Tomohon Selatan",
+        "villages": [
+          "Kampung Jawa",
+          "Lahendong",
+          "Lansot",
+          "Pangolombian",
+          "Pinaras",
+          "Tumatangtang",
+          "Tumatangtang I",
+          "Tondangow",
+          "Uluindano",
+          "Walian",
+          "Walian I",
+          "Walian II"
+        ]
+      },
+      {
+        "dpc": "Tomohon Tengah",
+        "villages": [
+          "Kamasi",
+          "Kamasi I",
+          "Kolongan",
+          "Kolongan I",
+          "Matani I",
+          "Matani II",
+          "Matani III",
+          "Talete I",
+          "Talete II"
+        ]
+      },
+      {
+        "dpc": "Tomohon Timur",
+        "villages": [
+          "Kumelembuay",
+          "Paslaten I",
+          "Paslaten II",
+          "Rurukan",
+          "Rurukan I"
+        ]
+      },
+      {
+        "dpc": "Tomohon Utara",
+        "villages": [
+          "Kakaskasen",
+          "Kakaskasen I",
+          "Kakaskasen II",
+          "Kakaskasen III",
+          "Kayawu",
+          "Kinilow",
+          "Kinilow I",
+          "Tinoor I",
+          "Tinoor II",
+          "Wailan"
+        ]
+      }
+    ]
+  },
+  {
+    "dpd": "Kota Kotamobagu",
+    "targetTps": 351,
+    "targetDpt": 90298,
+    "subdistricts": [
+      {
+        "dpc": "Kotamobagu Barat",
+        "villages": [
+          "Gogagoman",
+          "Kotamobagu",
+          "Molinow",
+          "Mogolaing",
+          "Mongkonai",
+          "Mongkonai Barat"
+        ]
+      },
+      {
+        "dpc": "Kotamobagu Selatan",
+        "villages": [
+          "Bungko",
+          "Kopandakan I",
+          "Poyowa Besar I",
+          "Poyowa Besar II",
+          "Poyowa Kecil",
+          "Tabang",
+          "Mongondow",
+          "Motoboi Kecil",
+          "Pobundayan"
+        ]
+      },
+      {
+        "dpc": "Kotamobagu Timur",
+        "villages": [
+          "Kobo Kecil",
+          "Moyang",
+          "Moyag Tampoan",
+          "Moyag Todulan",
+          "Kobo Besar",
+          "Kotabangun",
+          "Matali",
+          "Motoboi Besar",
+          "Sinindia",
+          "Tumbui"
+        ]
+      },
+      {
+        "dpc": "Kotamobagu Utara",
+        "villages": [
+          "Bilalang I",
+          "Bilalang II",
+          "Pontodon",
+          "Pontodon Timur",
+          "Sia",
+          "Biga",
+          "Genggulang",
+          "Upai"
+        ]
+      }
+    ]
+  }
+]

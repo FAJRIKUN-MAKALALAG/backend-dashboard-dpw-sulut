@@ -160,7 +160,11 @@ def claims_for(u: AppUser) -> dict:
         else (
             "Wakil Bendahara DPW Sulut"
             if normalized_role == "WAKIL_BENDAHARA"
-            else ("Anggota Biasa" if normalized_role == "ANGGOTA" else f"Pengurus {normalized_role}")
+            else (
+                "Pengurus Komisi Saksi NasDem (KSN)"
+                if normalized_role == "KSN"
+                else ("Anggota Biasa" if normalized_role == "ANGGOTA" else f"Pengurus {normalized_role}")
+            )
         )
     )
 

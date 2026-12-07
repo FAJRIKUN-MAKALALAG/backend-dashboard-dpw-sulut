@@ -29,7 +29,7 @@ DEL_FIELDS = {
 def list_requests():
     claims = current_claims()
     role = claims.get("role")
-    if role in PENGURUS_ROLES + ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA"):
+    if role in PENGURUS_ROLES + ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA", "KSN"):
         return jsonify(error="Anda tidak memiliki akses melihat daftar persetujuan penghapusan."), 403
     status_filter = request.args.get("status") or ""
 

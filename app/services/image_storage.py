@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 from flask import current_app, has_app_context
 from PIL import Image
 
-SENSITIVE_MEDIA_CATEGORIES = ("ktp", "finance")
+SENSITIVE_MEDIA_CATEGORIES = ("ktp", "finance", "ksn")
 DEFAULT_MEDIA_URL_TTL_SECONDS = 43200  # 12 jam
 
 
@@ -106,11 +106,15 @@ PROFILE_DIR = os.path.join(UPLOADS_DIR, "profile")
 KTP_DIR = os.path.join(UPLOADS_DIR, "ktp")
 INVENTORY_DIR = os.path.join(UPLOADS_DIR, "inventory")
 FINANCE_DIR = os.path.join(UPLOADS_DIR, "finance")
+KSN_DIR = os.path.join(UPLOADS_DIR, "ksn")
+KSN_LOGO_DIR = os.path.join(UPLOADS_DIR, "ksn_logo")
 
 os.makedirs(PROFILE_DIR, exist_ok=True)
 os.makedirs(KTP_DIR, exist_ok=True)
 os.makedirs(INVENTORY_DIR, exist_ok=True)
 os.makedirs(FINANCE_DIR, exist_ok=True)
+os.makedirs(KSN_DIR, exist_ok=True)
+os.makedirs(KSN_LOGO_DIR, exist_ok=True)
 
 
 def get_category_dir(category: str) -> Tuple[str, str]:
@@ -121,6 +125,10 @@ def get_category_dir(category: str) -> Tuple[str, str]:
         return INVENTORY_DIR, "inventory"
     if cat in ("finance", "keuangan", "proof", "bukti", "nota"):
         return FINANCE_DIR, "finance"
+    if cat in ("ksn", "c_hasil", "chasl", "plano", "ksn_evidence"):
+        return KSN_DIR, "ksn"
+    if cat in ("ksn_logo", "party_logo"):
+        return KSN_LOGO_DIR, "ksn_logo"
     return PROFILE_DIR, "profile"
 
 

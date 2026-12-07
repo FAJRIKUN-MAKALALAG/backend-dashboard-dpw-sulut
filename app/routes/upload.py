@@ -30,7 +30,7 @@ def _is_safe_filename(filename: str) -> bool:
 def serve_uploaded_file(category: str, filename: str):
     """Menampilkan atau mengunduh berkas fisik foto KTP, Profil, atau Inventaris."""
     cat = (category or "").lower().strip()
-    if cat not in ("profile", "ktp", "inventory", "finance"):
+    if cat not in ("profile", "ktp", "inventory", "finance", "ksn", "ksn_logo"):
         resp = Response(b"", status=404, mimetype="image/webp")
         resp.headers["Cross-Origin-Resource-Policy"] = "cross-origin"
         resp.headers["X-Content-Type-Options"] = "nosniff"
@@ -59,6 +59,8 @@ def serve_uploaded_file(category: str, filename: str):
             if not claims:
                 return jsonify(error="Akses berkas sensitif memerlukan autentikasi"), 401
 
+            if cat == "ksn" and claims.get("role") not in ("SUPER_ADMIN", "KSN"):
+                return jsonify(error="Dokumentasi hasil suara KSN hanya dapat diakses oleh Super Admin & KSN"), 403
             if cat == "ktp" and "_ktp_" in filename:
                 file_nik = filename.split("_ktp_", 1)[0].strip()
                 role = claims.get("role")

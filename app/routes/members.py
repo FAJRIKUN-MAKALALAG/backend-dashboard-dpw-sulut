@@ -201,7 +201,7 @@ def create_member():
     claims = current_claims()
     role = claims.get("role")
     # Pembatasan: Anggota biasa, Inventory, dan Wakil Bendahara tidak berwenang menambah anggota baru.
-    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA") or not claims.get("canAddMembers", True):
+    if role in ("ANGGOTA", "ADMIN_INVENTORY", "INVENTORY", "WAKIL_BENDAHARA", "KSN") or not claims.get("canAddMembers", True):
         return jsonify(error="Hanya pengurus resmi pemegang SK yang berwenang menambahkan anggota baru."), 403
 
     raw_payload = request.get_json(silent=True) or {}
