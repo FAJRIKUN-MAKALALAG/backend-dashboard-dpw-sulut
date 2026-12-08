@@ -125,6 +125,24 @@ def create_app() -> Flask:
             db.session.rollback()
             logger.warning(f"Migrasi kolom wilayah/detail audit_logs dilewati: {exc}")
         try:
+            db.session.execute(
+                db.text("ALTER TABLE support_messages ADD COLUMN IF NOT EXISTS recipient_name VARCHAR(255)")
+            )
+            db.session.execute(
+                db.text("CREATE INDEX IF NOT EXISTS ix_support_messages_recipient_nik ON support_messages (recipient_nik)")
+            )
+            if db.engine.dialect.name == "postgresql":
+                for ddl in (
+                    "ALTER TABLE support_messages ALTER COLUMN thread_id TYPE VARCHAR(160)",
+                    "ALTER TABLE support_messages ALTER COLUMN sender_nik TYPE VARCHAR(100)",
+                    "ALTER TABLE support_messages ALTER COLUMN recipient_nik TYPE VARCHAR(100)",
+                ):
+                    db.session.execute(db.text(ddl))
+            db.session.commit()
+        except Exception as exc:
+            db.session.rollback()
+            logger.warning(f"Migrasi kolom/indeks support_messages dilewati: {exc}")
+        try:
             from app.routes.structure_slots import ensure_structure_slots_table_exists
             ensure_structure_slots_table_exists()
         except Exception as exc:

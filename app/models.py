@@ -210,8 +210,8 @@ class SupportMessage(db.Model):
     __tablename__ = "support_messages"
 
     id = db.Column(db.String(50), primary_key=True)
-    thread_id = db.Column(db.String(50), nullable=False, index=True)
-    sender_nik = db.Column(db.String(50), nullable=False, index=True)
+    thread_id = db.Column(db.String(160), nullable=False, index=True)
+    sender_nik = db.Column(db.String(100), nullable=False, index=True)
     sender_name = db.Column(db.String(255), nullable=False)
     sender_role = db.Column(db.String(50), nullable=False)
     sender_dpd = db.Column(db.String(100))
@@ -219,7 +219,8 @@ class SupportMessage(db.Model):
     sender_dprt = db.Column(db.String(100))
     sender_jabatan = db.Column(db.String(150))
     recipient_role = db.Column(db.String(50), nullable=False, default="SUPER_ADMIN")
-    recipient_nik = db.Column(db.String(50))
+    recipient_nik = db.Column(db.String(100), index=True)
+    recipient_name = db.Column(db.String(255))
     category = db.Column(db.String(50), default="UMUM")
     message = db.Column(db.Text, nullable=False)
     attachment_url = db.Column(db.Text)
