@@ -171,6 +171,9 @@ def sync_existing_kta():
                 reason=f"Tarik & Sinkron e-KTA Resmi DPP Pusat ({target_ekta})",
                 actor=claims.get("adminName") or "Admin",
                 dpd=member.dpd,
+                dpc=member.dpc,
+                dprt=member.dprt,
+                tingkat=member.tingkat_kepengurusan,
             )
         )
         db.session.commit()
@@ -324,6 +327,9 @@ def create_kta_endpoint():
                     reason=f"Auto-Sync e-KTA Resmi dari DPP Pusat ({found_ekta})",
                     actor=claims.get("adminName") or "Admin",
                     dpd=member.dpd,
+                    dpc=member.dpc,
+                    dprt=member.dprt,
+                    tingkat=member.tingkat_kepengurusan,
                 )
             )
             db.session.commit()
@@ -409,6 +415,9 @@ def create_kta_endpoint():
                 reason=f"Penerbitan e-KTA Resmi DPP Pusat ({nomor_ekta or 'Terverifikasi DPP'})",
                 actor=claims.get("adminName") or "Admin",
                 dpd=member.dpd,
+                dpc=member.dpc,
+                dprt=member.dprt,
+                tingkat=member.tingkat_kepengurusan,
             )
         )
         db.session.commit()

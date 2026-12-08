@@ -158,6 +158,10 @@ class AuditLog(db.Model):
     reason = db.Column(db.Text, nullable=False)
     actor = db.Column(db.String(100), nullable=False)
     dpd = db.Column(db.String(100), nullable=False, index=True)
+    dpc = db.Column(db.String(150))
+    dprt = db.Column(db.String(150))
+    tingkat = db.Column(db.String(50))
+    details_json = db.Column(db.Text)
     created_at = db.Column(db.DateTime(timezone=True), server_default=func.now())
 
 

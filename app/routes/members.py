@@ -1,3 +1,5 @@
+import json
+
 from flask import Blueprint, current_app, jsonify, request
 from sqlalchemy import func, or_
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -40,7 +42,78 @@ _MEMBER_TABLE = Member.__table__
 _POSITION_TABLE = Position.__table__
 
 
-def _audit(member_nik, member_name, action, reason, actor, dpd, prev=None, new=None):
+def _summarize_labels(values, max_show: int = 3, max_len: int = 145) -> str | None:
+    """Menggabungkan daftar label wilayah unik secara ringkas agar muat pada kolom audit."""
+    seen: list[str] = []
+    seen_low: set[str] = set()
+    for raw in values or []:
+        text = str(raw or "").strip()
+        if not text or text == "-":
+            continue
+        low = text.lower()
+        if low in seen_low:
+            continue
+        seen_low.add(low)
+        seen.append(text)
+    if not seen:
+        return None
+    if len(seen) <= max_show:
+        out = ", ".join(seen)
+    else:
+        out = f"{', '.join(seen[:max_show])} (+{len(seen) - max_show} lainnya)"
+    if len(out) > max_len:
+        out = out[: max_len - 3].rstrip() + "..."
+    return out
+
+
+def _member_audit_snapshot(m, pos=None) -> dict:
+    """Membuat ringkasan satu baris anggota/jabatan untuk disimpan ke details_json."""
+    if pos is not None:
+        tingkat = pos.get("tingkat_kepengurusan") if isinstance(pos, dict) else getattr(pos, "tingkat_kepengurusan", None)
+        dpd = pos.get("dpd") if isinstance(pos, dict) else getattr(pos, "dpd", None)
+        dpc = pos.get("dpc") if isinstance(pos, dict) else getattr(pos, "dpc", None)
+        dprt = pos.get("dprt") if isinstance(pos, dict) else getattr(pos, "dprt", None)
+        jabatan = pos.get("jabatan") if isinstance(pos, dict) else getattr(pos, "jabatan", None)
+        wil = pos.get("wilayah_penugasan") if isinstance(pos, dict) else getattr(pos, "wilayah_penugasan", None)
+    else:
+        tingkat = getattr(m, "tingkat_kepengurusan", None)
+        dpd = getattr(m, "dpd", None)
+        dpc = getattr(m, "dpc", None)
+        dprt = getattr(m, "dprt", None)
+        jabatan = getattr(m, "jabatan", None)
+        wil = getattr(m, "wilayah_penugasan", None)
+    return {
+        "nik": getattr(m, "nik", ""),
+        "nama": getattr(m, "nama_lengkap", ""),
+        "dpd": dpd or getattr(m, "dpd", "") or "-",
+        "dpc": dpc or "-",
+        "dprt": dprt or "-",
+        "tingkat": tingkat or "Bukan Pengurus",
+        "jabatan": jabatan or "Anggota Biasa",
+        "wilayahPenugasan": wil or "",
+        "status": getattr(m, "status", "Aktif") or "Aktif",
+    }
+
+
+def _audit(
+    member_nik,
+    member_name,
+    action,
+    reason,
+    actor,
+    dpd,
+    prev=None,
+    new=None,
+    *,
+    dpc=None,
+    dprt=None,
+    tingkat=None,
+    details=None,
+):
+    clean_dpc = str(dpc).strip()[:150] if dpc and str(dpc).strip() != "-" else None
+    clean_dprt = str(dprt).strip()[:150] if dprt and str(dprt).strip() != "-" else None
+    clean_tingkat = str(tingkat).strip()[:50] if tingkat and str(tingkat).strip() != "-" else None
+    details_str = json.dumps(details, ensure_ascii=False) if details is not None else None
     db.session.add(
         AuditLog(
             member_nik=member_nik,
@@ -51,6 +124,10 @@ def _audit(member_nik, member_name, action, reason, actor, dpd, prev=None, new=N
             reason=reason,
             actor=actor,
             dpd=dpd or "Sulawesi Utara",
+            dpc=clean_dpc,
+            dprt=clean_dprt,
+            tingkat=clean_tingkat,
+            details_json=details_str,
         )
     )
 
@@ -264,7 +341,28 @@ def create_member():
         m.positions.append(Position(**pos))
     db.session.add(m)
 
-    _audit(nik, m.nama_lengkap, "CREATE", "Registrasi anggota baru", claims.get("adminName"), m.dpd)
+    _audit(
+        nik,
+        m.nama_lengkap,
+        "CREATE",
+        "Registrasi anggota baru",
+        claims.get("adminName"),
+        m.dpd,
+        dpc=m.dpc,
+        dprt=m.dprt,
+        tingkat=m.tingkat_kepengurusan,
+        details={
+            "summary": {
+                "dpds": [m.dpd] if m.dpd else [],
+                "dpcs": [m.dpc] if m.dpc and m.dpc != "-" else [],
+                "dprts": [m.dprt] if m.dprt and m.dprt != "-" else [],
+                "levels": [m.tingkat_kepengurusan] if m.tingkat_kepengurusan else [],
+            },
+            "items": [_member_audit_snapshot(m)],
+            "totalItems": 1,
+            "truncated": False,
+        },
+    )
     db.session.commit()
     invalidate_all_data_cache()
     if m.foto_profil_url or m.foto_ktp_url:
@@ -326,6 +424,19 @@ def update_member(nik):
         delete_physical_image(m.foto_ktp_url)
 
     _apply_referral_and_leader(values)
+    tracked_fields = [
+        ("nama_lengkap", "Nama Lengkap"),
+        ("dpd", "DPD (Kab/Kota)"),
+        ("dpc", "DPC (Kecamatan)"),
+        ("dprt", "DPRt (Desa/Kelurahan)"),
+        ("tingkat_kepengurusan", "Tingkat"),
+        ("jabatan", "Jabatan"),
+        ("status", "Status"),
+        ("nomor_hp", "Nomor HP"),
+        ("nomor_ekta", "Nomor e-KTA"),
+    ]
+    before_fields = {k: getattr(m, k, None) for k, _ in tracked_fields}
+
     is_pengurus_val = values.get("is_pengurus")
     pos = position_values_from_row({**values, "nik": m.nik})
 
@@ -380,7 +491,35 @@ def update_member(nik):
                     setattr(m, k, values[k])
 
     m.diubah_oleh = claims.get("adminName") or "Administrator"
-    _audit(m.nik, m.nama_lengkap, "UPDATE", "Perubahan data anggota via manajemen kader", m.diubah_oleh, m.dpd)
+    changes = []
+    for k, label in tracked_fields:
+        old_val = str(before_fields.get(k) or "-")
+        new_val = str(getattr(m, k, None) or "-")
+        if old_val != new_val:
+            changes.append({"field": k, "label": label, "before": old_val, "after": new_val})
+    _audit(
+        m.nik,
+        m.nama_lengkap,
+        "UPDATE",
+        "Perubahan data anggota via manajemen kader",
+        m.diubah_oleh,
+        m.dpd,
+        dpc=m.dpc,
+        dprt=m.dprt,
+        tingkat=m.tingkat_kepengurusan,
+        details={
+            "summary": {
+                "dpds": [m.dpd] if m.dpd else [],
+                "dpcs": [m.dpc] if m.dpc and m.dpc != "-" else [],
+                "dprts": [m.dprt] if m.dprt and m.dprt != "-" else [],
+                "levels": [m.tingkat_kepengurusan] if m.tingkat_kepengurusan else [],
+            },
+            "changes": changes,
+            "items": [_member_audit_snapshot(m)],
+            "totalItems": 1,
+            "truncated": False,
+        },
+    )
     db.session.commit()
     invalidate_all_data_cache()
     if m.foto_profil_url or m.foto_ktp_url:
@@ -444,12 +583,54 @@ def update_my_profile():
     if "foto_ktp_url" in filtered_values and not filtered_values["foto_ktp_url"] and m.foto_ktp_url:
         delete_physical_image(m.foto_ktp_url)
 
+    self_tracked = [
+        ("nomor_hp", "Nomor HP"),
+        ("email", "Email"),
+        ("sosmed", "Media Sosial"),
+        ("alamat_lengkap", "Alamat Lengkap"),
+        ("agama", "Agama"),
+        ("pekerjaan", "Pekerjaan"),
+        ("tempat_lahir", "Tempat Lahir"),
+        ("tanggal_lahir", "Tanggal Lahir"),
+        ("jenis_kelamin", "Jenis Kelamin"),
+    ]
+    before_self = {k: getattr(m, k, None) for k, _ in self_tracked}
+
     for k, v in filtered_values.items():
         if hasattr(m, k):
             setattr(m, k, v)
 
+    self_changes = []
+    for k, label in self_tracked:
+        old_val = str(before_self.get(k) or "-")
+        new_val = str(getattr(m, k, None) or "-")
+        if old_val != new_val:
+            self_changes.append({"field": k, "label": label, "before": old_val, "after": new_val})
+
     m.diubah_oleh = claims.get("adminName") or m.nama_lengkap
-    _audit(m.nik, m.nama_lengkap, "SELF_UPDATE", "Pembaruan profil mandiri oleh kader", m.nama_lengkap, m.dpd)
+    _audit(
+        m.nik,
+        m.nama_lengkap,
+        "SELF_UPDATE",
+        "Pembaruan profil mandiri oleh kader",
+        m.nama_lengkap,
+        m.dpd,
+        dpc=m.dpc,
+        dprt=m.dprt,
+        tingkat=m.tingkat_kepengurusan,
+        details={
+            "summary": {
+                "dpds": [m.dpd] if m.dpd else [],
+                "dpcs": [m.dpc] if m.dpc and m.dpc != "-" else [],
+                "dprts": [m.dprt] if m.dprt and m.dprt != "-" else [],
+                "levels": [m.tingkat_kepengurusan] if m.tingkat_kepengurusan else [],
+            },
+            "changes": self_changes,
+            "items": [_member_audit_snapshot(m)],
+            "totalItems": 1,
+            "truncated": False,
+        },
+    )
     db.session.commit()
     invalidate_all_data_cache()
     if m.foto_profil_url or m.foto_ktp_url:
@@ -485,7 +666,33 @@ def change_status(nik):
     m.status = new_status
     m.catatan_mutasi = reason
     m.diubah_oleh = claims.get("adminName") or "Administrator"
-    _audit(m.nik, m.nama_lengkap, "STATUS_CHANGE", reason, m.diubah_oleh, m.dpd, prev, new_status)
+    _audit(
+        m.nik,
+        m.nama_lengkap,
+        "STATUS_CHANGE",
+        reason,
+        m.diubah_oleh,
+        m.dpd,
+        prev,
+        new_status,
+        dpc=m.dpc,
+        dprt=m.dprt,
+        tingkat=m.tingkat_kepengurusan,
+        details={
+            "summary": {
+                "dpds": [m.dpd] if m.dpd else [],
+                "dpcs": [m.dpc] if m.dpc and m.dpc != "-" else [],
+                "dprts": [m.dprt] if m.dprt and m.dprt != "-" else [],
+                "levels": [m.tingkat_kepengurusan] if m.tingkat_kepengurusan else [],
+            },
+            "changes": [
+                {"field": "status", "label": "Status Keanggotaan", "before": prev or "-", "after": new_status}
+            ],
+            "items": [_member_audit_snapshot(m)],
+            "totalItems": 1,
+            "truncated": False,
+        },
+    )
     db.session.commit()
     invalidate_all_data_cache()
     return jsonify(member_to_dict(m))
@@ -509,11 +716,33 @@ def delete_member(nik):
     if not m:
         return jsonify(error="Anggota tidak ditemukan"), 404
 
+    snap_deleted = _member_audit_snapshot(m)
     # Hapus juga positions jika ada
     Position.query.filter(Position.member_nik == m.nik).delete(synchronize_session=False)
 
     actor_name = claims.get("adminName") or role
-    _audit(m.nik, m.nama_lengkap, "DELETE", f"Dihapus langsung oleh {actor_name}", actor_name, m.dpd)
+    _audit(
+        m.nik,
+        m.nama_lengkap,
+        "DELETE",
+        f"Dihapus langsung oleh {actor_name}",
+        actor_name,
+        m.dpd,
+        dpc=m.dpc,
+        dprt=m.dprt,
+        tingkat=m.tingkat_kepengurusan,
+        details={
+            "summary": {
+                "dpds": [m.dpd] if m.dpd else [],
+                "dpcs": [m.dpc] if m.dpc and m.dpc != "-" else [],
+                "dprts": [m.dprt] if m.dprt and m.dprt != "-" else [],
+                "levels": [m.tingkat_kepengurusan] if m.tingkat_kepengurusan else [],
+            },
+            "items": [snap_deleted],
+            "totalItems": 1,
+            "truncated": False,
+        },
+    )
     db.session.delete(m)
     db.session.commit()
     invalidate_all_data_cache()
@@ -651,7 +880,71 @@ def _upsert_rows(raw_rows, claims, replace_territory_suborgs: bool = False):
                             su.member_nik = m.nik
                             if su.username == snik and (not taken or taken.id == su.id):
                                 su.username = m.nik
-    return errors, len(people) + len(people_pos), len(positions)
+
+    # Kumpulkan metadata wilayah & daftar hasil untuk riwayat audit yang rinci
+    all_people_by_nik = {**people, **people_pos}
+    audit_items: list[dict] = []
+    dpds_ordered: list[str] = []
+    dpcs_ordered: list[str] = []
+    dprts_ordered: list[str] = []
+    levels_ordered: list[str] = []
+
+    def _track_loc(d_dpd, d_dpc, d_dprt, d_lvl):
+        if d_dpd and str(d_dpd).strip() and d_dpd not in dpds_ordered:
+            dpds_ordered.append(str(d_dpd).strip())
+        if d_dpc and str(d_dpc).strip() not in ("", "-") and str(d_dpc).strip() not in dpcs_ordered:
+            dpcs_ordered.append(str(d_dpc).strip())
+        if d_dprt and str(d_dprt).strip() not in ("", "-") and str(d_dprt).strip() not in dprts_ordered:
+            dprts_ordered.append(str(d_dprt).strip())
+        if d_lvl and str(d_lvl).strip() not in ("", "-") and str(d_lvl).strip() not in levels_ordered:
+            levels_ordered.append(str(d_lvl).strip())
+
+    for pos in positions.values():
+        p_nik = pos.get("member_nik") or ""
+        person_v = all_people_by_nik.get(p_nik, {})
+        _track_loc(pos.get("dpd"), pos.get("dpc"), pos.get("dprt"), pos.get("tingkat_kepengurusan"))
+        audit_items.append({
+            "nik": p_nik,
+            "nama": person_v.get("nama_lengkap") or p_nik,
+            "dpd": pos.get("dpd") or person_v.get("dpd") or "-",
+            "dpc": pos.get("dpc") or "-",
+            "dprt": pos.get("dprt") or "-",
+            "tingkat": pos.get("tingkat_kepengurusan") or "Pengurus",
+            "jabatan": pos.get("jabatan") or "-",
+            "wilayahPenugasan": pos.get("wilayah_penugasan") or "",
+            "status": person_v.get("status") or "Aktif",
+        })
+
+    pos_niks = {pos.get("member_nik") for pos in positions.values()}
+    for p_nik, person_v in people.items():
+        if p_nik in pos_niks:
+            continue
+        _track_loc(
+            person_v.get("dpd"),
+            person_v.get("dpc"),
+            person_v.get("dprt"),
+            person_v.get("tingkat_kepengurusan"),
+        )
+        audit_items.append({
+            "nik": p_nik,
+            "nama": person_v.get("nama_lengkap") or p_nik,
+            "dpd": person_v.get("dpd") or "-",
+            "dpc": person_v.get("dpc") or "-",
+            "dprt": person_v.get("dprt") or "-",
+            "tingkat": person_v.get("tingkat_kepengurusan") or "Bukan Pengurus",
+            "jabatan": person_v.get("jabatan") or "Anggota Biasa",
+            "wilayahPenugasan": person_v.get("wilayah_penugasan") or "",
+            "status": person_v.get("status") or "Aktif",
+        })
+
+    audit_meta = {
+        "dpds": dpds_ordered,
+        "dpcs": dpcs_ordered,
+        "dprts": dprts_ordered,
+        "levels": levels_ordered,
+        "items": audit_items,
+    }
+    return errors, len(people) + len(people_pos), len(positions), audit_meta
 
 
 @bp.post("/members/bulk")
@@ -672,14 +965,64 @@ def bulk_upsert():
     if len(rows) > max_rows:
         return jsonify(error=f"Maksimal {max_rows} baris per request. Pecah menjadi beberapa batch."), 413
 
-    errors, people_count, position_count = _upsert_rows(
+    errors, people_count, position_count, audit_meta = _upsert_rows(
         rows, claims, replace_territory_suborgs=replace_territory_suborgs
     )
     if people_count:
+        dpds = audit_meta["dpds"]
+        dpcs = audit_meta["dpcs"]
+        dprts = audit_meta["dprts"]
+        levels = audit_meta["levels"]
+        audit_items = audit_meta["items"]
+
+        target_dpd = (
+            dpds[0]
+            if len(dpds) == 1
+            else (
+                claims.get("dpdAccess")
+                if claims.get("dpdAccess") and claims.get("dpdAccess") != "ALL"
+                else (_summarize_labels(dpds) or "Sulawesi Utara")
+            )
+        )
+        summary_dpc = _summarize_labels(dpcs)
+        summary_dprt = _summarize_labels(dprts)
+        summary_tingkat = _summarize_labels(levels, max_show=4, max_len=48)
+
+        loc_parts = []
+        if summary_tingkat:
+            loc_parts.append(summary_tingkat)
+        if summary_dpc:
+            loc_parts.append(f"Kec. {summary_dpc}")
+        if summary_dprt:
+            loc_parts.append(f"Desa/Kel {summary_dprt}")
+        reason_text = f"Import massal {people_count} anggota, {position_count} jabatan ({len(errors)} ditolak)"
+        if loc_parts:
+            reason_text = f"{reason_text} — Wilayah: {' · '.join(loc_parts)}"
+
         _audit(
-            "-", f"{people_count} anggota / {position_count} jabatan", "IMPORT_MASSAL",
-            f"Import massal {people_count} anggota, {position_count} jabatan ({len(errors)} ditolak)",
-            claims.get("adminName"), claims.get("dpdAccess") if claims.get("dpdAccess") != "ALL" else None,
+            "-",
+            f"{people_count} anggota / {position_count} jabatan",
+            "IMPORT_MASSAL",
+            reason_text,
+            claims.get("adminName"),
+            target_dpd,
+            dpc=summary_dpc,
+            dprt=summary_dprt,
+            tingkat=summary_tingkat,
+            details={
+                "summary": {
+                    "dpds": dpds,
+                    "dpcs": dpcs,
+                    "dprts": dprts,
+                    "levels": levels,
+                    "importedMembers": people_count,
+                    "importedPositions": position_count,
+                    "rejected": len(errors),
+                },
+                "items": audit_items[:250],
+                "totalItems": len(audit_items),
+                "truncated": len(audit_items) > 250,
+            },
         )
     db.session.commit()
     invalidate_all_data_cache()
@@ -713,12 +1056,35 @@ def bulk_delete():
 
     deleted_positions = deleted_members = 0
     first_dpd = None
+    deleted_items: list[dict] = []
+    del_dpds: list[str] = []
+    del_dpcs: list[str] = []
+    del_dprts: list[str] = []
+    del_levels: list[str] = []
+
+    def _track_del_loc(d_dpd, d_dpc, d_dprt, d_lvl):
+        if d_dpd and str(d_dpd).strip() and d_dpd not in del_dpds:
+            del_dpds.append(str(d_dpd).strip())
+        if d_dpc and str(d_dpc).strip() not in ("", "-") and str(d_dpc).strip() not in del_dpcs:
+            del_dpcs.append(str(d_dpc).strip())
+        if d_dprt and str(d_dprt).strip() not in ("", "-") and str(d_dprt).strip() not in del_dprts:
+            del_dprts.append(str(d_dprt).strip())
+        if d_lvl and str(d_lvl).strip() not in ("", "-") and str(d_lvl).strip() not in del_levels:
+            del_levels.append(str(d_lvl).strip())
 
     if position_ids:
-        pos_rows = apply_scope(Position.query, claims, Position).filter(Position.id.in_(position_ids)).all()
+        pos_rows = (
+            apply_scope(Position.query, claims, Position)
+            .options(selectinload(Position.member))
+            .filter(Position.id.in_(position_ids))
+            .all()
+        )
         affected = {p.member_nik for p in pos_rows}
         first_dpd = pos_rows[0].dpd if pos_rows else None
         for p in pos_rows:
+            _track_del_loc(p.dpd, p.dpc, p.dprt, p.tingkat_kepengurusan)
+            if p.member:
+                deleted_items.append(_member_audit_snapshot(p.member, pos=p))
             db.session.delete(p)
         deleted_positions = len(pos_rows)
         db.session.flush()
@@ -737,14 +1103,37 @@ def bulk_delete():
         members = [m for m in Member.query.filter(Member.nik.in_(niks)).all() if member_in_scope(claims, m)]
         for m in members:
             first_dpd = first_dpd or m.dpd
+            _track_del_loc(m.dpd, m.dpc, m.dprt, m.tingkat_kepengurusan)
+            deleted_items.append(_member_audit_snapshot(m))
             db.session.delete(m)
         deleted_members += len(members)
 
     if deleted_positions or deleted_members:
+        target_dpd = del_dpds[0] if len(del_dpds) == 1 else (first_dpd or _summarize_labels(del_dpds))
+        summary_dpc = _summarize_labels(del_dpcs)
+        summary_dprt = _summarize_labels(del_dprts)
+        summary_tingkat = _summarize_labels(del_levels, max_show=4, max_len=48)
         _audit(
-            "-", f"{deleted_positions} jabatan / {deleted_members} anggota", "DELETE",
+            "-",
+            f"{deleted_positions} jabatan / {deleted_members} anggota",
+            "DELETE",
             f"Penghapusan massal {deleted_positions} jabatan dan {deleted_members} anggota teritorial",
-            claims.get("adminName"), first_dpd,
+            claims.get("adminName"),
+            target_dpd,
+            dpc=summary_dpc,
+            dprt=summary_dprt,
+            tingkat=summary_tingkat,
+            details={
+                "summary": {
+                    "dpds": del_dpds,
+                    "dpcs": del_dpcs,
+                    "dprts": del_dprts,
+                    "levels": del_levels,
+                },
+                "items": deleted_items[:250],
+                "totalItems": len(deleted_items),
+                "truncated": len(deleted_items) > 250,
+            },
         )
     db.session.commit()
     invalidate_all_data_cache()

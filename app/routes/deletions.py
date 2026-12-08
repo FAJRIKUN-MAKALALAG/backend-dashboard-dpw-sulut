@@ -71,6 +71,7 @@ def create_request():
     db.session.add(AuditLog(
         member_nik=m.nik, member_name=m.nama_lengkap, action="DELETE_REQUEST",
         reason=reason, actor=claims.get("adminName"), dpd=m.dpd,
+        dpc=m.dpc, dprt=m.dprt, tingkat=m.tingkat_kepengurusan,
     ))
     db.session.commit()
     invalidate_all_data_cache()
@@ -106,6 +107,7 @@ def review_request(req_id):
         action="DELETE" if decision == "APPROVED" else "DELETE_REQUEST",
         reason=f"[{decision}] {req.review_notes or req.reason}",
         actor=claims.get("adminName"), dpd=req.dpd,
+        dpc=req.dpc, dprt=req.dprt,
     ))
     db.session.commit()
     invalidate_all_data_cache()

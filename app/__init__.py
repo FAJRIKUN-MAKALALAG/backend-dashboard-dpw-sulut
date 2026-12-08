@@ -113,6 +113,18 @@ def create_app() -> Flask:
             db.session.rollback()
             logger.warning(f"Migrasi kolom last_seen_at dilewati: {exc}")
         try:
+            for ddl in (
+                "ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS dpc VARCHAR(150)",
+                "ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS dprt VARCHAR(150)",
+                "ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS tingkat VARCHAR(50)",
+                "ALTER TABLE audit_logs ADD COLUMN IF NOT EXISTS details_json TEXT",
+            ):
+                db.session.execute(db.text(ddl))
+            db.session.commit()
+        except Exception as exc:
+            db.session.rollback()
+            logger.warning(f"Migrasi kolom wilayah/detail audit_logs dilewati: {exc}")
+        try:
             from app.routes.structure_slots import ensure_structure_slots_table_exists
             ensure_structure_slots_table_exists()
         except Exception as exc:

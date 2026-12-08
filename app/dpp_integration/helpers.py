@@ -171,6 +171,9 @@ def save_new_local_member_from_dpp(
             reason=audit_reason,
             actor=claims.get("adminName") or "Admin",
             dpd=new_m.dpd,
+            dpc=new_m.dpc,
+            dprt=new_m.dprt,
+            tingkat=new_m.tingkat_kepengurusan,
         )
     )
     db.session.commit()
