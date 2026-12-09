@@ -12,7 +12,7 @@ bp = Blueprint("support", __name__)
 
 _ONLINE_WINDOW_SECONDS = 300
 _LEGACY_MASTER_ALIASES = frozenset(
-    {"7106033003050001", "master-superadmin-01", "superadmindpw"}
+    {"7106030000000000", "master-superadmin-01", "superadmindpw"}
 )
 _ADMIN_CONTACT_ROLES = ("SUPER_ADMIN", "KETUA_DPW", "ADMIN_DPW")
 
@@ -85,7 +85,7 @@ def _resolve_user_by_key(raw_key: str | None) -> AppUser | None:
     if lower_key in _LEGACY_MASTER_ALIASES:
         return AppUser.query.filter(
             or_(
-                AppUser.member_nik == "7106033003050001",
+                AppUser.member_nik == "7106030000000000",
                 func.lower(AppUser.username) == "superadmindpw",
             )
         ).first()

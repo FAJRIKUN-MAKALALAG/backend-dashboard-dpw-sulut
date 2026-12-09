@@ -25,6 +25,7 @@ ROLES = (
     "ADMIN_INVENTORY",
     "WAKIL_BENDAHARA",
     "KSN",
+    "ANGGOTA",
 )
 USER_FIELDS = {
     "id": "id", "member_nik": "memberNik", "nomor_ekta": "nomorEkta", "username": "username",
@@ -61,7 +62,7 @@ def _apply(user: AppUser, data: dict):
                 if user.role == "ADMIN_INVENTORY"
                 else "Wakil Bendahara DPW Sulut"
             )
-    elif user.role == "KSN":
+    elif user.role in ("KSN", "ANGGOTA"):
         if not user.dpd_access:
             user.dpd_access = "ALL"
         if not user.dpc_access:
@@ -69,7 +70,11 @@ def _apply(user: AppUser, data: dict):
         if not user.dprt_access:
             user.dprt_access = "ALL"
         if not user.jabatan:
-            user.jabatan = "Pengurus Komisi Saksi NasDem (KSN)"
+            user.jabatan = (
+                "Pengurus Komisi Saksi NasDem (KSN)"
+                if user.role == "KSN"
+                else "Anggota Biasa"
+            )
     if data.get("password"):
         user.password_hash = generate_password_hash(data["password"].strip())
 
@@ -112,6 +117,15 @@ def create_user():
     return jsonify(row_to_dict(u, USER_FIELDS)), 201
 
 
+def _is_master_super_admin(u: AppUser) -> bool:
+    if (u.role or "").strip().upper() != "SUPER_ADMIN":
+        return False
+    master_ident = str(current_app.config.get("MASTER_USERNAME") or "SUPERADMINDPW").strip().upper()
+    uname = str(u.username or "").strip().upper()
+    nik = str(u.member_nik or "").strip().upper()
+    return uname == master_ident or nik == master_ident or nik == "7106030000000000"
+
+
 @bp.put("/users/<uid>")
 @super_admin_required
 def update_user(uid):
@@ -120,9 +134,7 @@ def update_user(uid):
         return jsonify(error="Akun tidak ditemukan"), 404
     data = request.get_json(silent=True) or {}
 
-    master_username = current_app.config.get("MASTER_USERNAME", "7106033003050001")
-    is_master = u.username == master_username or u.member_nik == master_username
-    if is_master:
+    if _is_master_super_admin(u):
         if data.get("isActive") is False:
             return jsonify(error="Akun Super Administrator Utama tidak dapat dinonaktifkan"), 403
         if "role" in data and str(data.get("role") or "").strip().upper() != "SUPER_ADMIN":
@@ -161,8 +173,7 @@ def delete_user(uid):
     u = db.session.get(AppUser, uid)
     if not u:
         return jsonify(error="Akun tidak ditemukan"), 404
-    master_username = current_app.config.get("MASTER_USERNAME", "7106033003050001")
-    if u.username == master_username or u.member_nik == master_username:
+    if _is_master_super_admin(u):
         return jsonify(error="Akun Super Administrator Utama tidak boleh dihapus"), 403
     user_id_str = str(u.id)
     db.session.delete(u)
