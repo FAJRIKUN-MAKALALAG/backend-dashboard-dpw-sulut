@@ -258,6 +258,26 @@ class InventoryItem(db.Model):
             setattr(self, key, value)
 
 
+class PushSubscription(db.Model):
+    """Langganan Web Push (PWA) terikat per user & perangkat untuk notifikasi chat privat."""
+
+    __tablename__ = "push_subscriptions"
+
+    id = db.Column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    user_key = db.Column(db.String(120), nullable=False, index=True)
+    user_id = db.Column(db.String(100), nullable=True, index=True)
+    endpoint = db.Column(db.Text, nullable=False, unique=True)
+    p256dh = db.Column(db.Text, nullable=False)
+    auth = db.Column(db.String(255), nullable=False)
+    user_agent = db.Column(db.String(255))
+    created_at = db.Column(db.DateTime(timezone=True), server_default=func.now())
+    updated_at = db.Column(db.DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    def __init__(self, **kwargs):
+        for key, value in kwargs.items():
+            setattr(self, key, value)
+
+
 from app.models_finance import (  # noqa: E402, F401
     FinanceAutodebetHistory,
     FinanceDppRemittance,

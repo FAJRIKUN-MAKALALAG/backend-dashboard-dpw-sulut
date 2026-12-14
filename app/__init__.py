@@ -158,6 +158,11 @@ def create_app() -> Flask:
         except Exception as exc:
             logger.warning(f"Inisialisasi tabel modul keuangan dilewati: {exc}")
         try:
+            from app.services.push_service import ensure_push_subscriptions_table_exists
+            ensure_push_subscriptions_table_exists()
+        except Exception as exc:
+            logger.warning(f"Inisialisasi tabel push_subscriptions dilewati: {exc}")
+        try:
             from app.models import Member
             arvan = db.session.get(Member, "7106033003050011")
             if arvan and arvan.nomor_ekta != "2502449098878709":

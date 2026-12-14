@@ -14,6 +14,7 @@ from app.routes.support import bp as support_bp
 from app.routes.inventory import bp as inventory_bp
 from app.routes.finance import bp as finance_bp
 from app.routes.ksn import bp as ksn_bp
+from app.routes.push import bp as push_bp
 
 
 def register_blueprints(app):
@@ -34,5 +35,6 @@ def register_blueprints(app):
         inventory_bp,
         finance_bp,
         ksn_bp,
+        push_bp,
     ):
         app.register_blueprint(bp, url_prefix="/api")

@@ -1,12 +1,13 @@
 from datetime import datetime, timezone
 import uuid
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity
 from sqlalchemy import and_, func, or_
 
 from app.auth import current_claims, login_required, super_admin_required
 from app.extensions import db
 from app.models import AppUser, SupportMessage
+from app.services.push_service import send_chat_push_async
 
 bp = Blueprint("support", __name__)
 
@@ -700,6 +701,18 @@ def send_message():
     )
     db.session.add(msg)
     db.session.commit()
+
+    try:
+        send_chat_push_async(
+            current_app._get_current_object(),
+            recipient_aliases=peer_aliases,
+            recipient_user_id=str(peer_user.id) if peer_user is not None else None,
+            sender_name=user_name,
+            sender_key=my_key,
+            thread_id=canonical_thread_id,
+        )
+    except Exception:
+        pass
 
     return jsonify(_msg_to_dict(msg, my_aliases)), 201
 
