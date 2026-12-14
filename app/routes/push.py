@@ -1,5 +1,5 @@
 """Rute API manajemen langganan Web Push (VAPID) untuk notifikasi chat PWA."""
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 
 from app.auth import login_required
 from app.rate_limit import rate_limit
@@ -8,6 +8,7 @@ from app.services.push_service import (
     get_vapid_public_key,
     is_push_configured,
     remove_subscription,
+    send_test_push,
     upsert_subscription,
 )
 
@@ -81,3 +82,30 @@ def unsubscribe_push():
         user_id=user_id,
     )
     return jsonify(success=True, removed=deleted), 200
+
+
+@bp.post("/push/test")
+@login_required
+@rate_limit(10, 60, scope="user_or_ip", key_prefix="push_test")
+def test_push_notification():
+    """Mengirim notifikasi uji coba ke perangkat akun yang sedang login (opsional jeda detik)."""
+    if not is_push_configured():
+        return jsonify(error="VAPID key belum dikonfigurasi di server."), 503
+
+    data = request.get_json(silent=True) or {}
+    try:
+        delay_seconds = max(0, min(15, int(data.get("delaySeconds") or 0)))
+    except (TypeError, ValueError):
+        delay_seconds = 0
+
+    current_user, my_key, my_aliases, _ = _resolve_current_actor()
+    user_id = str(current_user.id) if current_user is not None else None
+
+    result = send_test_push(
+        current_app._get_current_object(),
+        user_aliases=my_aliases,
+        user_id=user_id,
+        user_key=my_key,
+        delay_seconds=delay_seconds,
+    )
+    return jsonify(success=True, **result), 200

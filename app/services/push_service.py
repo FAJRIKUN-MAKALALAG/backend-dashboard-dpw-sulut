@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import threading
+import time
 from urllib.parse import quote
 
 from flask import Flask
@@ -13,7 +14,7 @@ from sqlalchemy import func, or_
 from app.extensions import db
 from app.models import PushSubscription
 
-logger = logging.getLogger("nasdem.push")
+logger = logging.getLogger("api")
 
 
 def get_vapid_public_key() -> str:
@@ -117,15 +118,23 @@ def _dispatch_push_worker(
     sender_name: str,
     sender_key: str,
     thread_id: str,
-) -> None:
+    *,
+    delay_seconds: int = 0,
+    custom_title: str | None = None,
+    custom_body: str | None = None,
+) -> dict:
+    if delay_seconds > 0:
+        time.sleep(min(delay_seconds, 15))
+
     if not is_push_configured():
-        return
+        logger.warning("[PUSH-NOT-CONFIGURED] VAPID_PUBLIC_KEY atau VAPID_PRIVATE_KEY kosong.")
+        return {"configured": False, "subscriptionCount": 0, "sent": 0, "failed": 0}
 
     try:
         from pywebpush import WebPushException, webpush
     except Exception as exc:
         logger.warning(f"[PUSH-IMPORT] pywebpush tidak tersedia: {exc}")
-        return
+        return {"configured": True, "subscriptionCount": 0, "sent": 0, "failed": 0}
 
     private_key = get_vapid_private_key()
     subject = get_vapid_subject()
@@ -138,18 +147,21 @@ def _dispatch_push_worker(
             filters.append(PushSubscription.user_id == recipient_user_id)
 
         if not filters:
-            return
+            return {"configured": True, "subscriptionCount": 0, "sent": 0, "failed": 0}
 
         subs = PushSubscription.query.filter(or_(*filters)).all()
         if not subs:
-            return
+            logger.info(
+                f"[PUSH-NO-SUB] Tidak ada PushSubscription terdaftar untuk penerima={recipient_aliases or recipient_user_id}"
+            )
+            return {"configured": True, "subscriptionCount": 0, "sent": 0, "failed": 0}
 
         # Payload privasi lock-screen: tidak menyertakan isi pesan mentah / data sensitif
         safe_sender = (sender_name or "Pengurus").strip()[:60]
         payload = json.dumps(
             {
-                "title": "Pesan Baru · NasDem Sulut",
-                "body": f"Ada pesan baru dari {safe_sender}",
+                "title": custom_title or "Pesan Baru · NasDem Sulut",
+                "body": custom_body or f"Ada pesan baru dari {safe_sender}",
                 "tag": f"nasdem-chat-{thread_id}",
                 "url": f"/?openChat=1&threadId={quote(thread_id)}&peerId={quote(sender_key)}",
                 "threadId": thread_id,
@@ -159,13 +171,15 @@ def _dispatch_push_worker(
 
         stale_ids = []
         seen_endpoints: set[str] = set()
+        sent_count = 0
+        failed_count = 0
         for sub in subs:
             if sub.endpoint in seen_endpoints:
                 continue
             seen_endpoints.add(sub.endpoint)
 
             try:
-                webpush(
+                resp = webpush(
                     subscription_info={
                         "endpoint": sub.endpoint,
                         "keys": {
@@ -178,13 +192,23 @@ def _dispatch_push_worker(
                     vapid_claims={"sub": subject},
                     ttl=86400,
                 )
+                status_code = getattr(resp, "status_code", 201)
+                sent_count += 1
+                logger.info(
+                    f"[PUSH-SENT] Push terkirim ke user={sub.user_key} status={status_code} endpoint={sub.endpoint[:48]}..."
+                )
             except WebPushException as exc:
+                failed_count += 1
                 status_code = getattr(getattr(exc, "response", None), "status_code", None)
                 if status_code in (404, 410):
                     stale_ids.append(sub.id)
+                    logger.info(
+                        f"[PUSH-EXPIRED] Hapus subscription kedaluwarsa user={sub.user_key} status={status_code}"
+                    )
                 else:
                     logger.warning(f"[PUSH-SEND-ERR] Gagal kirim push ({status_code}): {exc}")
             except Exception as exc:
+                failed_count += 1
                 logger.warning(f"[PUSH-ERR] Gagal mengirim notifikasi push: {exc}")
 
         if stale_ids:
@@ -195,6 +219,13 @@ def _dispatch_push_worker(
                 db.session.commit()
             except Exception:
                 db.session.rollback()
+
+        return {
+            "configured": True,
+            "subscriptionCount": len(seen_endpoints),
+            "sent": sent_count,
+            "failed": failed_count,
+        }
 
 
 def send_chat_push_async(
@@ -208,6 +239,7 @@ def send_chat_push_async(
 ) -> None:
     """Mengirim notifikasi Web Push di background thread tanpa menghambat respons chat."""
     if not is_push_configured():
+        logger.warning("[PUSH-NOT-CONFIGURED] Melewati push chat karena VAPID env belum diset.")
         return
     aliases_list = sorted({a.strip().lower() for a in recipient_aliases if a and a.strip()})
     if not aliases_list and not recipient_user_id:
@@ -219,3 +251,44 @@ def send_chat_push_async(
         daemon=True,
     )
     t.start()
+
+
+def send_test_push(
+    app: Flask,
+    *,
+    user_aliases: set[str],
+    user_id: str | None,
+    user_key: str,
+    delay_seconds: int = 0,
+) -> dict:
+    """Mengirim notifikasi uji coba ke perangkat milik user yang sedang login."""
+    aliases_list = sorted({a.strip().lower() for a in user_aliases if a and a.strip()})
+    if delay_seconds > 0:
+        t = threading.Thread(
+            target=_dispatch_push_worker,
+            kwargs={
+                "app": app,
+                "recipient_aliases": aliases_list,
+                "recipient_user_id": user_id,
+                "sender_name": "Tes Sistem",
+                "sender_key": user_key,
+                "thread_id": "test",
+                "delay_seconds": delay_seconds,
+                "custom_title": "Tes Notifikasi · NasDem Sulut",
+                "custom_body": "Notifikasi chat PWA berhasil berjalan walaupun webapp ditutup.",
+            },
+            daemon=True,
+        )
+        t.start()
+        return {"scheduled": True, "delaySeconds": min(delay_seconds, 15)}
+
+    return _dispatch_push_worker(
+        app,
+        aliases_list,
+        user_id,
+        "Tes Sistem",
+        user_key,
+        "test",
+        custom_title="Tes Notifikasi · NasDem Sulut",
+        custom_body="Notifikasi chat PWA berhasil berjalan.",
+    )
