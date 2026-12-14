@@ -1,7 +1,8 @@
 """Pemetaan (mapping) data kader sistem DPW ke format formulir createKTA Digital NasDem DPP."""
+from difflib import SequenceMatcher
 import re
 from datetime import date, datetime
-from typing import Tuple
+from typing import Dict, Iterable, Optional, Tuple
 
 AGAMA_MAP = {
     "islam": "islam",
@@ -59,6 +60,7 @@ PENDIDIKAN_MAP = {
 
 JOB_MAP = {
     "belum/tidak bekerja": "Belum/Tidak Bekerja",
+    "belum / tidak bekerja": "Belum/Tidak Bekerja",
     "tidak bekerja": "Belum/Tidak Bekerja",
     "karyawan swasta": "SWASTA",
     "swasta": "SWASTA",
@@ -66,6 +68,7 @@ JOB_MAP = {
     "wirausaha": "Wiraswasta",
     "pengusaha": "PENGUSAHA",
     "pegawai negeri sipil": "PNS",
+    "pegawai negeri sipil (pns)": "PNS",
     "pns": "PNS",
     "asn": "PNS",
     "tni": "TNI",
@@ -74,65 +77,253 @@ JOB_MAP = {
     "petani": "PETANI",
     "petani/pekebun": "Petani / Pekebun",
     "petani / pekebun": "Petani / Pekebun",
+    "pekebun": "Petani / Pekebun",
     "peternak": "Peternak",
     "nelayan": "NELAYAN",
     "nelayan/perikanan": "Nelayan / Perikanan",
+    "nelayan / perikanan": "Nelayan / Perikanan",
     "mengurus rumah tangga": "RT",
     "ibu rumah tangga": "RT",
     "irt": "RT",
     "rt": "RT",
     "pelajar/mahasiswa": "PELAJAR",
+    "pelajar / mahasiswa": "PELAJAR",
     "pelajar": "PELAJAR",
     "mahasiswa": "PELAJAR",
     "pensiunan": "Pensiunan",
     "pedagang": "Pedagang",
     "perdagangan": "Perdagangan",
+    "industri": "Industri",
+    "konstruksi": "Konstruksi",
+    "transportasi": "Transportasi",
     "karyawan bumn": "Karyawan BUMN",
+    "pegawai bumn": "Karyawan BUMN",
+    "pegawai bumn / bumd": "Karyawan BUMN",
     "karyawan bumd": "Karyawan BUMD",
     "karyawan honorer": "Karyawan Honorer",
+    "honorer": "Karyawan Honorer",
     "buruh harian lepas": "Buruh Harian Lepas",
-    "sopir": "Sopir",
-    "guru": "Guru",
-    "dosen": "Dosen",
-    "dokter": "Dokter",
-    "perawat": "Perawat",
-    "bidan": "Bidan",
-    "pengacara": "Pengacara",
-    "notaris": "Notaris",
+    "buruh tani": "Buruh Tani / Perkebunan",
+    "buruh tani/perkebunan": "Buruh Tani / Perkebunan",
+    "buruh tani / perkebunan": "Buruh Tani / Perkebunan",
+    "buruh nelayan": "Buruh Nelayan / Perikanan",
+    "buruh nelayan/perikanan": "Buruh Nelayan / Perikanan",
+    "buruh nelayan / perikanan": "Buruh Nelayan / Perikanan",
+    "buruh peternakan": "Buruh Peternakan",
+    "pembantu rumah tangga": "Pembantu Rumah Tangga",
+    "tukang cukur": "Tukang Cukur",
+    "tukang listrik": "Tukang Listrik",
+    "tukang batu": "Tukang Batu",
+    "tukang kayu": "Tukang Kayu",
+    "tukang sol sepatu": "Tukang Sol Sepatu",
+    "tukang las / pandai besi": "Tukang Las / Pandai Besi",
+    "tukang las/pandai besi": "Tukang Las / Pandai Besi",
+    "tukang jahit": "Tukang Jahit",
+    "penata rambut": "Penata Rambut",
+    "penata rias": "Penata Rias",
+    "penata busana": "Penata Busana",
+    "mekanik": "Mekanik",
+    "tukang gigi": "Tukang Gigi",
+    "seniman": "Seniman",
+    "tabib": "Tabib",
+    "paraji": "Paraji",
+    "perancang busana": "Perancang Busana",
+    "penterjemah": "Penterjemah",
+    "penerjemah": "Penterjemah",
+    "imam masjid": "Imam Masjid",
     "pendeta": "Pendeta",
     "pastor": "Pastur",
     "pastur": "Pastur",
     "wartawan": "Wartawan",
+    "ustadz/mubaligh": "Ustadz / Mubaligh",
+    "ustadz / mubaligh": "Ustadz / Mubaligh",
+    "juru masak": "Juru Masak",
+    "promotor acara": "Promotor Acara",
+    "anggota dpr-ri": "Anggota DPR-RI",
+    "anggota dpd": "Anggota DPD",
+    "anggota bpk": "Anggota BPK",
+    "anggota mahkamah konstitusi": "Anggota Mahkamah Konstitusi",
+    "anggota kabinet / kementerian": "Anggota Kabinet / Kementerian",
+    "duta besar": "Duta Besar",
+    "gubernur": "Gubernur",
+    "wakil gubernur": "Wakil Gubernur",
+    "bupati": "Bupati",
+    "wakil bupati": "Wakil Bupati",
+    "walikota": "Walikota",
+    "wakil walikota": "Wakil Walikota",
+    "anggota dprd propinsi": "Anggota DPRD Propinsi",
+    "anggota dprd provinsi": "Anggota DPRD Propinsi",
+    "anggota dprd kabupaten / kota": "Anggota DPRD Kabupaten / Kota",
+    "anggota dprd kabupaten/kota": "Anggota DPRD Kabupaten / Kota",
+    "dosen": "Dosen",
+    "guru": "Guru",
+    "guru / dosen": "Guru",
+    "pilot": "Pilot",
+    "pengacara": "Pengacara",
+    "notaris": "Notaris",
+    "arsitek": "Arsitek",
+    "akuntan": "Akuntan",
+    "konsultan": "Konsultan",
+    "dokter": "Dokter",
+    "bidan": "Bidan",
+    "perawat": "Perawat",
+    "tenaga kesehatan": "Perawat",
+    "apoteker": "Apoteker",
+    "psikiater / psikolog": "Psikiater / Psikolog",
+    "psikolog": "Psikiater / Psikolog",
+    "penyiar televisi": "Penyiar Televisi",
+    "penyiar radio": "Penyiar Radio",
+    "pelaut": "Pelaut",
+    "peneliti": "Peneliti",
+    "sopir": "Sopir",
+    "sopir / transportasi": "Sopir",
+    "pialang": "Pialang",
+    "paranoid": "Paranoid",
+    "perangkat desa": "Perangkat Desa",
+    "kepala desa": "Kepala Desa",
+    "biarawati": "Biarawati",
+    "lain-lain": "LAIN-LAIN",
+    "lainnya": "LAIN-LAIN",
 }
 
-ROMAN_TO_WORD = [
+ROMAN_AND_NUM_TO_WORD = [
     (r"\bVIII\b", "DELAPAN"),
     (r"\bVII\b", "TUJUH"),
     (r"\bVI\b", "ENAM"),
     (r"\bIV\b", "EMPAT"),
     (r"\bIX\b", "SEMBILAN"),
-    (r"\bV\b", "LIMA"),
     (r"\bIII\b", "TIGA"),
     (r"\bII\b", "DUA"),
     (r"\bI\b", "SATU"),
+    (r"\bV\b", "LIMA"),
     (r"\bX\b", "SEPULUH"),
-    (r"\b1\b", "SATU"),
-    (r"\b2\b", "DUA"),
-    (r"\b3\b", "TIGA"),
-    (r"\b4\b", "EMPAT"),
+    (r"\b10\b", "SEPULUH"),
+    (r"\b9\b", "SEMBILAN"),
+    (r"\b8\b", "DELAPAN"),
+    (r"\b7\b", "TUJUH"),
+    (r"\b6\b", "ENAM"),
     (r"\b5\b", "LIMA"),
+    (r"\b4\b", "EMPAT"),
+    (r"\b3\b", "TIGA"),
+    (r"\b2\b", "DUA"),
+    (r"\b1\b", "SATU"),
 ]
+
+_ADMIN_PREFIXES = (
+    "DPRT ",
+    "KABUPATEN ",
+    "KAB ",
+    "KOTA ",
+    "KECAMATAN ",
+    "KEC ",
+    "KELURAHAN ",
+    "KEL ",
+    "DESA ",
+    "DES ",
+)
+
+_ABBREV_RULES = [
+    (r"\bKEP\b", "KEPULAUAN"),
+    (r"\bSEL\b", "SELATAN"),
+    (r"\bUT\b", "UTARA"),
+    (r"\bTIM\b", "TIMUR"),
+    (r"\bBAR\b", "BARAT"),
+    (r"\bTENG\b", "TENGAH"),
+    (r"\bTG\b", "TENGGARA"),
+    (r"\bBOLMONG\b", "BOLAANG MONGONDOW"),
+]
+
+_QUALIFIER_TOKENS = frozenset({
+    "BARAT", "TIMUR", "UTARA", "SELATAN", "TENGAH", "TENGGARA",
+    "SATU", "DUA", "TIGA", "EMPAT", "LIMA", "ENAM", "TUJUH", "DELAPAN", "SEMBILAN", "SEPULUH",
+    "ATAS", "BAWAH", "INDUK", "PANTAI", "RAYA", "JAYA", "BARU", "LAMA",
+})
 
 
 def normalize_wilayah_Token(name: str) -> str:
-    """Normalisasi nama wilayah termasuk angka Romawi (misal 'Girian Weru I' -> 'GIRIAN WERU SATU')."""
+    """Normalisasi nama wilayah, singkatan administratif, dan angka Romawi/Arab ke bentuk kanonik."""
     s = re.sub(r"[^A-Z0-9\s]", " ", (name or "").upper()).strip()
-    for prefix in ("KABUPATEN ", "KAB ", "KOTA ", "KECAMATAN ", "KEC ", "KELURAHAN ", "KEL ", "DESA "):
-        if s.startswith(prefix):
-            s = s[len(prefix):].strip()
-    for pat, repl in ROMAN_TO_WORD:
+    s = re.sub(r"\s+", " ", s)
+    changed = True
+    while changed and s:
+        changed = False
+        for prefix in _ADMIN_PREFIXES:
+            if s.startswith(prefix):
+                s = s[len(prefix):].strip()
+                changed = True
+                break
+    for pat, repl in _ABBREV_RULES:
+        s = re.sub(pat, repl, s)
+    for pat, repl in ROMAN_AND_NUM_TO_WORD:
         s = re.sub(pat, repl, s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def best_wilayah_match(
+    target_name: str,
+    candidates: Iterable[Dict[str, str]],
+    *,
+    id_key: str = "id_wilayah",
+    name_key: str = "name",
+) -> Tuple[str, str]:
+    """Mencocokkan nama wilayah secara akurat (exact -> tanpa spasi -> kemiripan tertinggi tanpa konflik arah/nomor)."""
+    cand_list = list(candidates or [])
+    norm_target = normalize_wilayah_Token(target_name)
+    if not norm_target or not cand_list:
+        return "", ""
+
+    target_compact = norm_target.replace(" ", "")
+    target_tokens = norm_target.split()
+    target_token_set = set(target_tokens)
+    target_qualifiers = target_token_set & _QUALIFIER_TOKENS
+
+    normalized_cands = []
+    for item in cand_list:
+        cid = str(item.get(id_key) or "").strip()
+        cname = str(item.get(name_key) or "").strip()
+        if not cid or not cname:
+            continue
+        cnorm = normalize_wilayah_Token(cname)
+        normalized_cands.append((cid, cname, cnorm, cnorm.replace(" ", ""), cnorm.split()))
+
+    # 1. Exact normalized match
+    for cid, cname, cnorm, _, _ in normalized_cands:
+        if cnorm == norm_target:
+            return cid, cname
+
+    # 2. Space-collapsed match (mis. RANOTANA WERU == RANOTANAWERU)
+    for cid, cname, _, ccompact, _ in normalized_cands:
+        if ccompact == target_compact:
+            return cid, cname
+
+    # 3. Exact token-set match (urutan kata berbeda, mis. KEPULAUAN BUNAKEN == BUNAKEN KEPULAUAN)
+    for cid, cname, _, _, ctokens in normalized_cands:
+        if set(ctokens) == target_token_set:
+            return cid, cname
+
+    # 4. Scored match terbaik (cegah Amurang Barat nyasar ke Amurang, atau Uwuran Satu ke Uwuran)
+    best_cid = ""
+    best_cname = ""
+    best_score = 0.0
+    for cid, cname, cnorm, ccompact, ctokens in normalized_cands:
+        cand_qualifiers = set(ctokens) & _QUALIFIER_TOKENS
+        # Jika salah satu punya penanda arah/nomor yang berbeda (mis. BARAT vs kosong/TIMUR, SATU vs DUA), lewati
+        if target_qualifiers != cand_qualifiers:
+            continue
+
+        ratio = SequenceMatcher(None, norm_target, cnorm).ratio()
+        compact_ratio = SequenceMatcher(None, target_compact, ccompact).ratio()
+        overlap = len(target_token_set & set(ctokens)) / max(len(target_token_set | set(ctokens)), 1)
+        score = max(ratio, compact_ratio) * 0.65 + overlap * 0.35
+
+        if score > best_score:
+            best_score = score
+            best_cid = cid
+            best_cname = cname
+
+    if best_score >= 0.78:
+        return best_cid, best_cname
+    return "", ""
 
 
 def map_gender(val: str) -> str:
@@ -160,12 +351,23 @@ def map_pendidikan(val: str) -> str:
 
 
 def map_job(val: str) -> str:
-    if not val:
+    if not val or not str(val).strip():
         return "Wiraswasta"
-    v = val.strip().lower()
-    if v in JOB_MAP:
-        return JOB_MAP[v]
-    return "Wiraswasta"
+    raw = re.sub(r"\s+", " ", str(val).strip())
+    low = raw.lower()
+    if low in JOB_MAP:
+        return JOB_MAP[low]
+    low_slash = re.sub(r"\s*/\s*", " / ", low)
+    if low_slash in JOB_MAP:
+        return JOB_MAP[low_slash]
+    low_compact_slash = re.sub(r"\s*/\s*", "/", low)
+    if low_compact_slash in JOB_MAP:
+        return JOB_MAP[low_compact_slash]
+    # Cocokkan substring/kata kunci agar profesi seperti 'Guru Honor' atau 'Petani Kelapa' tidak jatuh ke Wiraswasta
+    for k, target in JOB_MAP.items():
+        if k in low_slash or low_slash in k:
+            return target
+    return "LAIN-LAIN"
 
 
 def format_birth_date(val, nik: str = "") -> str:

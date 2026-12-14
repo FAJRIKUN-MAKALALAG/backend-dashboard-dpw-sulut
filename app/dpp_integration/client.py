@@ -91,6 +91,7 @@ class _StdlibSession:
             return _StdlibResponse(resp.getcode(), resp.read(), resp.geturl())
 
 from app.dpp_integration.mapper import (
+    best_wilayah_match,
     format_birth_date,
     generate_dpp_email,
     generate_dpp_password,
@@ -520,77 +521,74 @@ class DppClient:
         kec_id_override: str = None,
         kel_id_override: str = None,
     ) -> Tuple[str, str, str]:
-        """Mencocokkan nama teritorial DPW ke kode wilayah resmi yang dipakai dropdown form DPP."""
+        """Mencocokkan nama teritorial DPW ke kode wilayah resmi DPP secara ketat tanpa fallback ke item urutan [0]."""
         if kab_id_override and kec_id_override and kel_id_override:
             return str(kab_id_override).strip(), str(kec_id_override).strip(), str(kel_id_override).strip()
 
         kab_id = str(kab_id_override or "").strip()
 
-        # 1. Prioritaskan nama Kabupaten/Kota (DPD) yang dipilih pengguna
-        if not kab_id and kabupaten_name:
-            c_kab = normalize_wilayah_Token(kabupaten_name)
-            # Cek exact match terlebih dahulu, lalu substring match terpanjang
-            best_kid = ""
-            best_len = 0
-            for kid, kname in SULUT_KABUPATEN_MAP.items():
-                norm_k = normalize_wilayah_Token(kname)
-                if norm_k == c_kab:
-                    best_kid = kid
-                    break
-                if (norm_k in c_kab or c_kab in norm_k) and len(norm_k) > best_len:
-                    best_kid = kid
-                    best_len = len(norm_k)
-            if best_kid:
-                kab_id = best_kid
+        # 1. Prioritaskan nama Kabupaten/Kota (DPD) yang dipilih pengguna dari daftar live DPP & peta Sulut
+        if not kab_id and kabupaten_name and kabupaten_name.strip() not in ("-", "ALL"):
+            kab_candidates = self.get_kabupaten_list("71") or []
+            fallback_cands = [{"id_wilayah": k, "name": v} for k, v in SULUT_KABUPATEN_MAP.items()]
+            kab_id, _ = best_wilayah_match(kabupaten_name, kab_candidates)
+            if not kab_id:
+                kab_id, _ = best_wilayah_match(kabupaten_name, fallback_cands)
+            if not kab_id:
+                raise ValueError(
+                    f"Kabupaten/Kota '{kabupaten_name}' tidak ditemukan pada referensi wilayah DPP Pusat."
+                )
 
-        # 2. Fallback dari 4 digit awal NIK jika nama DPD kosong/tidak dikenali
+        # 2. Fallback dari 4 digit awal NIK HANYA bila Kabupaten/Kota memang tidak diisi
         if not kab_id:
             clean_nik = re.sub(r"\D", "", nik or "")
             if clean_nik[:4] in SULUT_KABUPATEN_MAP:
                 kab_id = clean_nik[:4]
             else:
-                kab_id = "7171"  # Default Kota Manado
+                raise ValueError("Kabupaten/Kota (DPD) wajib dipilih agar wilayah di e-KTA DPP sesuai.")
 
         kec_id = str(kec_id_override or "").strip()
         kel_id = str(kel_id_override or "").strip()
 
-        # 3. Cari Kecamatan
+        # 3. Cari Kecamatan (wajib cocok bila nama kecamatan diisi — jangan fallback ke item ke-0)
         kec_list = self.get_kecamatan_list(kab_id)
-        if not kec_id and kec_list and kecamatan_name:
-            c_kec = normalize_wilayah_Token(kecamatan_name)
-            for k in kec_list:
-                item_name = normalize_wilayah_Token(k.get("name", ""))
-                if item_name == c_kec:
-                    kec_id = k.get("id_wilayah", "")
-                    break
-            if not kec_id:
-                for k in kec_list:
-                    item_name = normalize_wilayah_Token(k.get("name", ""))
-                    if item_name and c_kec and (item_name in c_kec or c_kec in item_name):
-                        kec_id = k.get("id_wilayah", "")
-                        break
+        if not kec_id:
+            if kecamatan_name and kecamatan_name.strip() not in ("-", "Umum", "Umum (DPD)"):
+                if not kec_list:
+                    raise ValueError(
+                        f"Gagal mengambil daftar Kecamatan dari server DPP untuk Kabupaten '{kabupaten_name or kab_id}'."
+                    )
+                kec_id, matched_kec_name = best_wilayah_match(kecamatan_name, kec_list)
+                if not kec_id:
+                    logger.warning(
+                        f"[DPP-WILAYAH-MISMATCH] Kecamatan '{kecamatan_name}' tidak cocok di Kab={kab_id}. "
+                        f"Opsi DPP={[k.get('name') for k in kec_list]}"
+                    )
+                    raise ValueError(
+                        f"Kecamatan '{kecamatan_name}' tidak ditemukan pada daftar wilayah DPP untuk {kabupaten_name or kab_id}."
+                    )
+            elif kec_list:
+                kec_id = str(kec_list[0].get("id_wilayah") or "")
 
-        if not kec_id and kec_list:
-            kec_id = kec_list[0].get("id_wilayah", "")
-
-        # 4. Cari Kelurahan (mendukung konversi angka Romawi I -> SATU, II -> DUA, dst.)
+        # 4. Cari Kelurahan/Desa (wajib cocok bila nama kelurahan diisi — jangan fallback ke item ke-0)
         if kec_id and not kel_id:
             kel_list = self.get_kelurahan_list(kec_id)
-            if kel_list and kelurahan_name:
-                c_kel = normalize_wilayah_Token(kelurahan_name)
-                for v in kel_list:
-                    item_name = normalize_wilayah_Token(v.get("name", ""))
-                    if item_name == c_kel:
-                        kel_id = v.get("id_wilayah", "")
-                        break
+            if kelurahan_name and kelurahan_name.strip() not in ("-", "Umum", "Pusat/Umum"):
+                if not kel_list:
+                    raise ValueError(
+                        f"Gagal mengambil daftar Kelurahan/Desa dari server DPP untuk Kecamatan '{kecamatan_name or kec_id}'."
+                    )
+                kel_id, matched_kel_name = best_wilayah_match(kelurahan_name, kel_list)
                 if not kel_id:
-                    for v in kel_list:
-                        item_name = normalize_wilayah_Token(v.get("name", ""))
-                        if item_name and c_kel and (item_name in c_kel or c_kel in item_name):
-                            kel_id = v.get("id_wilayah", "")
-                            break
-            if not kel_id and kel_list:
-                kel_id = kel_list[0].get("id_wilayah", "")
+                    logger.warning(
+                        f"[DPP-WILAYAH-MISMATCH] Kelurahan/Desa '{kelurahan_name}' tidak cocok di Kec={kec_id}. "
+                        f"Opsi DPP={[v.get('name') for v in kel_list]}"
+                    )
+                    raise ValueError(
+                        f"Kelurahan/Desa '{kelurahan_name}' tidak ditemukan pada daftar wilayah DPP untuk Kec. {kecamatan_name or kec_id}."
+                    )
+            elif kel_list:
+                kel_id = str(kel_list[0].get("id_wilayah") or "")
 
         return kab_id, kec_id, kel_id
 
@@ -707,15 +705,21 @@ class DppClient:
         dpd = member_dict.get("dpd") or ""
         dpc = member_dict.get("dpc") or ""
         dprt = member_dict.get("dprt") or ""
-        kab_id, kec_id, kel_id = self.resolve_wilayah_ids(
-            dpd,
-            dpc,
-            dprt,
-            nik=nik,
-            kab_id_override=member_dict.get("kabupatenId"),
-            kec_id_override=member_dict.get("kecamatanId"),
-            kel_id_override=member_dict.get("kelurahanId"),
-        )
+        try:
+            kab_id, kec_id, kel_id = self.resolve_wilayah_ids(
+                dpd,
+                dpc,
+                dprt,
+                nik=nik,
+                kab_id_override=member_dict.get("kabupatenId"),
+                kec_id_override=member_dict.get("kecamatanId"),
+                kel_id_override=member_dict.get("kelurahanId"),
+            )
+        except ValueError as exc:
+            return {
+                "success": False,
+                "error": str(exc),
+            }
 
         rt_val, rw_val = parse_rt_rw(
             member_dict.get("rtRw") or member_dict.get("rt_rw"),
