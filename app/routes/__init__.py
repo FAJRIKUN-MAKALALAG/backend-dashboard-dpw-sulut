@@ -8,7 +8,6 @@ from app.routes.ai import bp as ai_bp
 from app.routes.referrals import bp as referrals_bp
 from app.routes.upload import bp as upload_bp
 from app.routes.structure_slots import bp as structure_slots_bp
-from app.ktp_scanner import ktp_scanner_bp
 from app.dpp_integration import dpp_bp
 from app.routes.support import bp as support_bp
 from app.routes.inventory import bp as inventory_bp
@@ -29,7 +28,6 @@ def register_blueprints(app):
         referrals_bp,
         upload_bp,
         structure_slots_bp,
-        ktp_scanner_bp,
         dpp_bp,
         support_bp,
         inventory_bp,
