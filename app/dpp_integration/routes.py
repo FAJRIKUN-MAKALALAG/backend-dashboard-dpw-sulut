@@ -275,24 +275,24 @@ def create_kta_endpoint():
     fallback_dpd, fallback_dpc, fallback_dprt = _scoped_fallback_territory(claims)
     merged_dict = {
         "nik": clean_nik,
-        "namaLengkap": data.get("namaLengkap") or (member.nama_lengkap if member else ""),
-        "tempatLahir": data.get("tempatLahir") or (member.tempat_lahir if member else "MANADO"),
-        "tanggalLahir": data.get("tanggalLahir") or (member.tanggal_lahir if member else None),
-        "jenisKelamin": data.get("jenisKelamin") or (member.jenis_kelamin if member else "Laki-laki"),
-        "alamatLengkap": data.get("alamatLengkap") or (member.alamat_lengkap if member else ""),
+        "namaLengkap": (data.get("namaLengkap") or (member.nama_lengkap if member else "") or "").strip(),
+        "tempatLahir": (data.get("tempatLahir") or (member.tempat_lahir if member else "") or "").strip() or None,
+        "tanggalLahir": data.get("tanggalLahir") or (member.tanggal_lahir if member else None) or None,
+        "jenisKelamin": (data.get("jenisKelamin") or (member.jenis_kelamin if member else "") or "").strip() or None,
+        "alamatLengkap": (data.get("alamatLengkap") or (member.alamat_lengkap if member else "") or "").strip() or None,
         "dpd": data.get("dpd") or (member.dpd if member else fallback_dpd),
         "dpc": data.get("dpc") or (member.dpc if member else fallback_dpc),
         "dprt": data.get("dprt") or (member.dprt if member else fallback_dprt),
-        "agama": data.get("agama") or (member.agama if member else "Kristen Protestan"),
-        "pekerjaan": data.get("pekerjaan") or (member.pekerjaan if member else "Wiraswasta"),
-        "nomorHP": data.get("nomorHP") or (member.nomor_hp if member else ""),
-        "email": data.get("email") or (member.email if member else ""),
-        "statusPerkawinan": data.get("statusPerkawinan") or "B",
-        "pendidikan": data.get("pendidikan") or "4",
-        "golonganDarah": data.get("golonganDarah") or "O",
-        "sayap": data.get("sayap") or "",
-        "rtNumber": data.get("rtNumber"),
-        "rwNumber": data.get("rwNumber"),
+        "agama": (data.get("agama") or (member.agama if member else "") or "").strip() or None,
+        "pekerjaan": (data.get("pekerjaan") or (member.pekerjaan if member else "") or "").strip() or None,
+        "nomorHP": (data.get("nomorHP") or (member.nomor_hp if member else "") or "").strip() or None,
+        "email": (data.get("email") or (member.email if member else "") or "").strip() or None,
+        "statusPerkawinan": (data.get("statusPerkawinan") or "").strip() or None,
+        "pendidikan": (data.get("pendidikan") or "").strip() or None,
+        "golonganDarah": (data.get("golonganDarah") or "").strip() or None,
+        "sayap": (data.get("sayap") or "").strip(),
+        "rtNumber": (str(data.get("rtNumber")).strip() if data.get("rtNumber") is not None else "") or None,
+        "rwNumber": (str(data.get("rwNumber")).strip() if data.get("rwNumber") is not None else "") or None,
         "rtRw": data.get("rtRw"),
         "kabupatenId": data.get("kabupatenId"),
         "kecamatanId": data.get("kecamatanId"),
@@ -379,16 +379,17 @@ def create_kta_endpoint():
     if member:
         if nomor_ekta:
             member.nomor_ekta = nomor_ekta
-        if merged_dict.get("tempatLahir") and not member.tempat_lahir:
-            member.tempat_lahir = merged_dict["tempatLahir"]
-        if merged_dict.get("alamatLengkap") and not member.alamat_lengkap:
-            member.alamat_lengkap = merged_dict["alamatLengkap"]
-        if merged_dict.get("agama") and not member.agama:
-            member.agama = merged_dict["agama"]
-        if merged_dict.get("pekerjaan") and not member.pekerjaan:
-            member.pekerjaan = merged_dict["pekerjaan"]
-        if result.get("email") and not member.email:
-            member.email = result["email"]
+        if str(data.get("tempatLahir") or "").strip() and not member.tempat_lahir:
+            member.tempat_lahir = str(data["tempatLahir"]).strip()
+        if str(data.get("alamatLengkap") or "").strip() and not member.alamat_lengkap:
+            member.alamat_lengkap = str(data["alamatLengkap"]).strip()
+        if str(data.get("agama") or "").strip() and not member.agama:
+            member.agama = str(data["agama"]).strip()
+        if str(data.get("pekerjaan") or "").strip() and not member.pekerjaan:
+            member.pekerjaan = str(data["pekerjaan"]).strip()
+        resolved_email = str(data.get("email") or result.get("email") or "").strip()
+        if resolved_email and not member.email:
+            member.email = resolved_email
 
         apply_missing_recruiter_attribution(member, data, claims)
 
@@ -429,6 +430,7 @@ def create_kta_endpoint():
             clean_nik,
             {
                 **merged_dict,
+                "email": merged_dict.get("email") or result.get("email"),
                 "nomorEKTA": nomor_ekta or clean_nik,
                 "status": "Aktif",
                 "jabatan": "Anggota Biasa",
